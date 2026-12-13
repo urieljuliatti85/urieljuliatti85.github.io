@@ -20,6 +20,15 @@
         ],
         "createdAt": "2026-10-16T11:22:56.176Z",
         "reason": "Claude: same lightbox #lightboxImg, empty until main.js sets src"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "assets/css/style.css"
+        ],
+        "createdAt": "2026-12-13T15:12:18.014Z",
+        "reason": "Agent: intentional color-coded left edge identifies selected AI workflow and infrastructure stages in interactive cards and explanatory popups"
       }
     ]
   }
