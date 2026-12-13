@@ -83,14 +83,14 @@
     holder.appendChild(popup);
     popup.classList.toggle('is-wide', !vertical);
     popup.classList.remove('is-on'); popupOpen = false;
-    svg = el('svg', { viewBox: vertical ? '0 0 340 946' : '0 0 680 262', 'aria-hidden': 'true', focusable: 'false' });
+    svg = el('svg', { viewBox: vertical ? '0 0 340 680' : '0 0 680 262', 'aria-hidden': 'true', focusable: 'false' });
     svg.setAttribute('class', 'ai-belt__svg' + (vertical ? ' is-v' : ''));
     lane = el('g', { 'class': 'ai-belt__lane' });
     stations = [];
 
     if (vertical) {
-      svg.appendChild(el('line', { 'class': 'ai-belt__track', x1: 44, x2: 44, y1: 0, y2: 946 }));
-      var tops = [172, 288, 404, 520, 636, 866];
+      svg.appendChild(el('line', { 'class': 'ai-belt__track', x1: 44, x2: 44, y1: 0, y2: 680 }));
+      var tops = [96, 180, 264, 348, 432, 620];
       steps.forEach(function (li, i) {
         var t = tops[i], c = t + 30;
         var g = el('g', { 'class': 'ai-belt__station' });
@@ -101,8 +101,8 @@
         g.appendChild(el('text', { 'class': 'ai-belt__sub', x: 106, y: t + 46 }, li.dataset.short || ''));
         svg.appendChild(g); stations.push(g);
       });
-      lane.appendChild(el('rect', { 'class': 'ai-belt__lanebox', x: 90, y: 758, width: 244, height: 44, rx: 8 }));
-      lane.appendChild(el('text', { 'class': 'ai-belt__sub', x: 106, y: 785 }, T.lanelabel));
+      lane.appendChild(el('rect', { 'class': 'ai-belt__lanebox', x: 90, y: 526, width: 244, height: 44, rx: 8 }));
+      lane.appendChild(el('text', { 'class': 'ai-belt__sub', x: 106, y: 553 }, T.lanelabel));
       svg.insertBefore(lane, svg.firstChild);
     } else {
       lane.appendChild(el('line', { 'class': 'ai-belt__track', x1: 508, x2: 620, y1: 217, y2: 217 }));
@@ -135,10 +135,10 @@
   function build() {
     var b = chk.checked;
     if (vertical) {
-      pts = [[44, 0], [44, 946]];
-      stops = [202, 318, 434, 550, 666].map(function (y, k) { return { d: y, k: k }; });
-      if (b) stops.push({ d: 780, k: 'lane' });
-      stops.push({ d: 896, k: 5 });
+      pts = [[44, 0], [44, 680]];
+      stops = [126, 210, 294, 378, 462].map(function (y, k) { return { d: y, k: k }; });
+      if (b) stops.push({ d: 548, k: 'lane' });
+      stops.push({ d: 650, k: 5 });
     } else {
       pts = [[20, 138], [60, 138], [172, 138], [284, 138], [396, 138], [508, 138]];
       var idx = [{ i: 1, k: 0 }, { i: 2, k: 1 }, { i: 3, k: 2 }, { i: 4, k: 3 }, { i: 5, k: 4 }];
@@ -182,7 +182,7 @@
     var ox = sr.left - hr.left, oy = sr.top - hr.top, left, w, bottom, ax;
     if (vertical) {
       var k = sr.width / 340;
-      w = 328 * k; left = ox + 6 * k; bottom = oy + (318 - 40) * k; ax = 38 * k;
+      w = 328 * k; left = ox + 6 * k; bottom = oy + (210 - 40) * k; ax = 38 * k;
     } else {
       var kh = sr.width / 680, px = 172 * kh;
       w = Math.min(hr.width, Math.max(360 * kh, 340));
