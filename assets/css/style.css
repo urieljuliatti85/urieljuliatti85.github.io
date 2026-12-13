@@ -2125,9 +2125,7 @@ body { background: var(--bg); color: var(--text); padding-bottom: 0; }
 @keyframes ai-pop-close { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(20px) scale(.55); } }
 @media (prefers-reduced-motion: reduce) { .ai-belt__popup-in.is-opening, .ai-belt__popup-in.is-closing { animation-duration: .01ms; } }
 
-@media (min-width: 641px) {
-  .ai-belt__popup-in { padding: 16px 20px 14px; }
-  .ai-belt__popup-head strong { font-size: 1.25rem; }
-  .ai-belt__popup .ai-flow__scope { font-size: .85rem; }
-  .ai-belt__popup p, .ai-belt__popup li { font-size: .92rem; }
-}
+.ai-belt__popup.is-wide .ai-belt__popup-in { padding: 16px 20px 14px; }
+.ai-belt__popup.is-wide .ai-belt__popup-head strong { font-size: 1.25rem; }
+.ai-belt__popup.is-wide .ai-flow__scope { font-size: .85rem; }
+.ai-belt__popup.is-wide p, .ai-belt__popup.is-wide li { font-size: .92rem; }

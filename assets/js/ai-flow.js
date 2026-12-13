@@ -1,6 +1,6 @@
 /* Esteira animada do "Development flow" (AI-assisted engineering).
    Lê os textos da própria seção (lista de etapas e perfis), então serve a EN e a PT.
-   Desktop: esteira horizontal. Celular (<= 640px): esteira vertical, sem rolagem lateral. */
+   Desktop: esteira horizontal. Celular e tablet estreito (<= 900px): esteira vertical, sem rolagem lateral. */
 (function () {
   'use strict';
   var root = document.querySelector('.ai-flow[data-belt]');
@@ -13,7 +13,7 @@
   if (steps.length !== 6 || profiles.length !== 4) return;
 
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var mq = window.matchMedia('(max-width: 640px)');
+  var mq = window.matchMedia('(max-width: 900px)');
 
   function el(name, attrs, text) {
     var n = document.createElementNS(NS, name);
@@ -81,6 +81,7 @@
     holder.textContent = '';
     holder.appendChild(callout);
     holder.appendChild(popup);
+    popup.classList.toggle('is-wide', !vertical);
     popup.classList.remove('is-on'); popupOpen = false;
     svg = el('svg', { viewBox: vertical ? '0 0 340 946' : '0 0 680 262', 'aria-hidden': 'true', focusable: 'false' });
     svg.setAttribute('class', 'ai-belt__svg' + (vertical ? ' is-v' : ''));
@@ -190,7 +191,7 @@
     }
     popup.style.width = w.toFixed(1) + 'px';
     popup.style.setProperty('--ax', ax.toFixed(1) + 'px');
-    popup.style.transform = 'translate(' + left.toFixed(1) + 'px,' + Math.max(-120, bottom - popup.offsetHeight).toFixed(1) + 'px)';
+    popup.style.transform = 'translate(' + left.toFixed(1) + 'px,' + Math.max(-140, bottom - popup.offsetHeight).toFixed(1) + 'px)';
     popupIn.classList.remove('is-closing');
     void popupIn.offsetWidth;
     popupIn.classList.add('is-opening');
