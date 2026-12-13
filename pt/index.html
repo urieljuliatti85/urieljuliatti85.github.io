@@ -529,6 +529,65 @@
           <p class="ai-flow__footer">Antes do lançamento, o gate roda novamente: nenhum controle obrigatório em aberto e testes verdes. Em escala: logs centralizados, plano de incidentes documentado, rotação de chaves, revisão de acessos e teste de intrusão.</p>
         </div>
 
+        <div class="ai-flow ai-infra reveal" data-infra>
+          <div class="ai-flow__heading">
+            <h3>Segurança de infraestrutura por estágio</h3>
+          </div>
+          <p class="ai-infra__lead">O que eu protejo em volta do código, do MVP à escala: servidor, banco, domínio, TLS, GitHub e borda. Cada estágio herda tudo do anterior.</p>
+          <div class="ai-infra__stages">
+            <article class="ai-infra__stage" data-s="1">
+              <h4><button type="button" class="ai-infra__pick" data-s="1"><span>1</span> MVP</button></h4>
+              <p class="ai-infra__goal">Monolito validando com clientes. Fechar as portas óbvias com configurações feitas uma vez. Objetivo: não ser o alvo fácil.</p>
+              <ul>
+                <li><b>Contas</b> 2FA no GitHub, Railway, registrador e e-mail principal</li>
+                <li><b>Railway</b> Banco sem acesso público; o app usa a rede privada</li>
+                <li><b>Railway</b> Segredos sealed; nenhum token de conta dentro do app</li>
+                <li><b>Railway</b> Backup diário e um restore testado</li>
+                <li><b>Railway</b> Deploy somente com CI verde e healthcheck</li>
+                <li><b>Domínio</b> Transfer lock, renovação automática e registro CAA</li>
+                <li><b>E-mail</b> SPF, DKIM e DMARC</li>
+                <li><b>TLS e app</b> <code>force_ssl</code>, <code>config.hosts</code> e CSP</li>
+                <li><b>GitHub</b> Repositório privado com secret scanning e push protection</li>
+                <li><b>GitHub</b> Dependabot, Brakeman e bundler-audit no CI</li>
+                <li><b>GitHub</b> Ruleset na <code>main</code>: sem force push, CI obrigatório</li>
+              </ul>
+            </article>
+            <article class="ai-infra__stage" data-s="2">
+              <h4><button type="button" class="ai-infra__pick" data-s="2"><span>2</span> Crescimento</button></h4>
+              <p class="ai-infra__goal">API servindo app Android, usuários pagantes. Colocar uma borda na frente e separar ambientes.</p>
+              <ul>
+                <li><b>Borda</b> Proxy do Cloudflare com TLS Full (strict)</li>
+                <li><b>Borda</b> Regras gerenciadas do WAF e rate limit por rota</li>
+                <li><b>Borda</b> Origem fechada: sem domínio Railway e com header secreto</li>
+                <li><b>Borda</b> DNSSEC e Turnstile nos formulários web</li>
+                <li><b>Railway</b> Staging separado, com banco e variáveis próprios</li>
+                <li><b>Railway</b> Point-in-time recovery no Postgres</li>
+                <li><b>Railway</b> Project tokens por ambiente</li>
+                <li><b>GitHub</b> CodeQL, permissões mínimas nos workflows e actions fixadas por SHA</li>
+                <li><b>GitHub</b> Fine-grained PATs; repositório Android privado e keystore fora do Git</li>
+                <li><b>API</b> Subdomínio próprio, HSTS com includeSubDomains e sem cleartext no Android</li>
+              </ul>
+            </article>
+            <article class="ai-infra__stage" data-s="3">
+              <h4><button type="button" class="ai-infra__pick" data-s="3"><span>3</span> Escala</button></h4>
+              <p class="ai-infra__goal">Muitos usuários, requisições e infraestrutura. Detectar, responder e recuperar rápido.</p>
+              <ul>
+                <li><b>Visibilidade</b> Logs centralizados com retenção; alertas de 5xx, login falho e picos de tráfego</li>
+                <li><b>Resposta</b> Plano de incidente escrito, incluindo comunicação à ANPD e aos titulares</li>
+                <li><b>Recuperação</b> Teste de restore trimestral e backup cifrado fora do provedor</li>
+                <li><b>Segredos</b> Rotação periódica de chaves e inventário de onde cada uma está</li>
+                <li><b>Acesso</b> SSO e 2FA obrigatório, revisão trimestral de acessos, audit log ligado</li>
+                <li><b>Código</b> Code review obrigatório, CODEOWNERS em pastas sensíveis e commits assinados</li>
+                <li><b>Borda</b> Regras de bot, validação de schema da API e alertas de ataque</li>
+                <li><b>Arquitetura</b> Admin e workers na rede privada; admin atrás do Cloudflare Access</li>
+                <li><b>Verificação</b> Pentest anual ou bug bounty, com OWASP ASVS como meta</li>
+              </ul>
+            </article>
+          </div>
+          <p class="ai-flow__footer">MVP: fechar o que está exposto sem necessidade. Crescimento: borda e ambientes separados. Escala: perceber e se recuperar de um incidente.</p>
+          <script type="application/json" class="ai-infra__data">{"ui": {"play": "Play", "pause": "Pausar", "counter": "controles aplicados", "controls": "controles", "stages": ["Estágio 1 · MVP", "Estágio 2 · Crescimento", "Estágio 3 · Escala"]}, "blocks": ["Host check · CSP", "WAF · rate limit"], "nodes": {"client": {"t": "Cliente", "s": ["navegador", "navegador + app", "navegador + app"]}, "edge": {"t": "Cloudflare", "s": ["", "WAF · TLS strict", "WAF · bots"]}, "app": {"t": "Railway · Rails", "s": ["force_ssl · CSP", "force_ssl · CSP", "force_ssl · CSP"]}, "db": {"t": "PostgreSQL", "s": ["privado · backup", "backups + PITR", "backups + PITR"]}, "github": {"t": "GitHub", "s": ["privado · CI", "+ CodeQL", "+ revisão"]}, "staging": {"t": "Staging", "s": ["", "banco próprio", "banco próprio"]}, "logs": {"t": "Logs e alertas", "s": ["", "", "alertas · retenção"]}, "backup": {"t": "Cópia de backup", "s": ["", "", "cifrada · externa"]}}}</script>
+        </div>
+
         <div class="ai-engineering__grid">
           <article class="ai-engineering__card reveal">
             <h3>Regras que os agentes conseguem seguir</h3>
@@ -566,7 +625,7 @@
               <span class="timeline__duration">2 meses</span>
             </div>
             <div>
-              <h3 class="timeline__role">Principal Software Engineer | Ruby on Rails</h3>
+              <h3 class="timeline__role">Principal AI Architect</h3>
               <span class="timeline__org">Proxify · Estocolmo, Suécia</span>
               <p class="timeline__summary">Atuo na liderança técnica e definição arquitetural de soluções de software, promovendo excelência em engenharia e desenvolvendo sistemas escaláveis, confiáveis e de fácil manutenção.</p>
               <ul class="timeline__points">
@@ -587,6 +646,13 @@
                 <li><strong>Fluxo de git para pessoas e agentes de IA</strong>: regras versionadas no repositório, uma branch por tarefa, testes antes de cada commit e nenhum push, PR ou merge sem permissão explícita</li>
                 <li>Skills de revisão e QA com IA sob demanda para pull requests, arquitetura e segurança, e um protocolo de handoff que mantém o trabalho andando quando uma IA atinge o limite, com uma pessoa decidindo o que vai para produção</li>
               </ul>
+              <p class="timeline__summary"><strong>Segurança de infraestrutura por estágio</strong> — Criei o padrão que protege cada projeto em volta do código e desenvolvi executáveis, skills e agentes que seguem um fluxo seguro de implementação:</p>
+              <ul class="timeline__points">
+                <li><strong>MVP</strong>: fechar as portas óbvias com configurações feitas uma vez — 2FA em todas as contas, banco privado na rede privada, segredos selados, backup diário com restore testado, transfer lock e CAA no domínio, SPF, DKIM e DMARC, e repositório privado com secret scanning, Dependabot, Brakeman e deploy só com CI verde</li>
+                <li><strong>Crescimento</strong>: borda na frente e ambientes separados — Cloudflare com TLS Full (strict), WAF e rate limit, origem fechada, DNSSEC, staging com banco próprio, recuperação point-in-time, CodeQL e tokens com escopo</li>
+                <li><strong>Escala</strong>: detectar, responder e recuperar rápido — logs centralizados e alertas, plano de incidente escrito, backup cifrado fora do provedor, rotação de chaves, SSO com 2FA obrigatório, code review obrigatório, admin atrás do Cloudflare Access e pentest anual</li>
+                <li><strong>Executáveis, skills e agentes</strong> que seguem um fluxo seguro de implementação, levando esses controles para a implementação de cada projeto</li>
+              </ul>
               <p class="timeline__summary">Foco na construção de arquiteturas sustentáveis, fortalecimento dos times de engenharia e geração de valor técnico e de negócio a longo prazo.</p>
               <div class="timeline__stack">
                 <span class="tag">Ruby on Rails</span>
@@ -595,6 +661,7 @@
                 <span class="tag">Mentoria</span>
                 <span class="tag">Desenvolvimento com IA</span>
                 <span class="tag">Segurança de Aplicações</span>
+                <span class="tag">Segurança de Infraestrutura</span>
               </div>
             </div>
           </article>
@@ -1296,5 +1363,6 @@
 
 <script src="../assets/js/main.js"></script>
 <script src="../assets/js/ai-flow.js"></script>
+<script src="../assets/js/ai-infra.js"></script>
 </body>
 </html>

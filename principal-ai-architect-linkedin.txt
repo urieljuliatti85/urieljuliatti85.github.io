@@ -1,0 +1,69 @@
+PRINCIPAL AI ARCHITECT | PROXIFY
+Estocolmo, Suécia
+
+Atuo na liderança técnica e na definição arquitetural de soluções de software, promovendo excelência em engenharia e desenvolvendo sistemas escaláveis, confiáveis e de fácil manutenção. Combino arquitetura, desenvolvimento hands-on e inteligência artificial para fortalecer os times, elevar a qualidade das entregas e alinhar decisões técnicas aos objetivos de negócio.
+
+RESPONSABILIDADES
+
+• Definir arquiteturas de software, estratégias técnicas e padrões de engenharia.
+• Liderar decisões técnicas complexas e solucionar desafios de engenharia.
+• Projetar aplicações Ruby on Rails escaláveis, resilientes e de alta performance.
+• Promover boas práticas de desenvolvimento, testes automatizados, segurança e qualidade de código.
+• Mentorar desenvolvedores e contribuir para a evolução técnica dos times.
+• Identificar riscos técnicos, reduzir débitos técnicos e impulsionar melhorias contínuas.
+• Colaborar com stakeholders para alinhar soluções técnicas aos objetivos de negócio.
+• Manter participação hands-on em implementações críticas e iniciativas arquiteturais.
+
+AI-DRIVEN DEVELOPMENT FLOW
+
+Introduzi inteligência artificial no fluxo de trabalho dos times e organizei a orquestração de segurança, de Git e do tratamento de cada estágio do software.
+
+• Gate de segurança antes do início ou lançamento de qualquer projeto: 10 perguntas e 5 limites inegociáveis definem um perfil de P0 a P3, com IDs estáveis de controles, templates Rails e auditorias.
+• Controles definidos por estágio — MVP, crescimento e escala — para acompanhar a evolução do produto e da infraestrutura.
+• Padrões de autenticação e API: sessões no servidor, limites de requisição, autorização por tenant, tokens curtos com rotação e atestação do dispositivo validada no backend; nenhum segredo é armazenado nos clientes.
+• Fluxo de Git para pessoas e agentes de IA: regras versionadas no repositório, uma branch por tarefa, testes antes de cada commit e nenhum push, PR ou merge sem permissão explícita.
+• Skills de revisão e QA com IA, usadas sob demanda para pull requests, arquitetura e segurança.
+• Protocolo de handoff para manter o trabalho em andamento quando uma IA atinge seu limite, com uma pessoa responsável por decidir o que vai para produção.
+
+SEGURANÇA DE INFRAESTRUTURA POR ESTÁGIO
+
+Criei um padrão para proteger cada projeto ao redor do código e desenvolvi executáveis, skills e agentes que seguem um fluxo seguro de implementação, levando os controles para o trabalho de cada projeto.
+
+MVP — Fechar as portas mais óbvias com configurações feitas uma vez:
+• 2FA nas contas de GitHub, Railway, registrador de domínio e e-mail principal.
+• Banco de dados sem acesso público, acessado pelo app por meio da rede privada.
+• Segredos selados e nenhum token de conta dentro do app.
+• Backup diário com restauração testada.
+• Proteção contra transferência do domínio, renovação automática e registro CAA.
+• SPF, DKIM e DMARC para e-mail.
+• force_ssl, config.hosts e CSP na aplicação.
+• Repositório privado com secret scanning e push protection.
+• Dependabot, Brakeman e bundler-audit no CI.
+• Deploy somente com CI verde e healthcheck.
+
+CRESCIMENTO — Colocar uma camada de proteção na borda e separar ambientes:
+• Cloudflare com TLS Full (strict), regras gerenciadas de WAF e rate limit por rota.
+• Origem fechada, sem domínio Railway público e com header secreto.
+• DNSSEC e Turnstile nos formulários web.
+• Ambiente de staging separado, com banco de dados e variáveis próprios.
+• Point-in-time recovery no Postgres e tokens de projeto por ambiente.
+• CodeQL, permissões mínimas nos workflows e GitHub Actions fixadas por SHA.
+• Fine-grained PATs; repositório Android privado e keystore fora do Git.
+• Subdomínio próprio para a API, HSTS com includeSubDomains e ausência de cleartext no Android.
+
+ESCALA — Detectar, responder e recuperar rapidamente:
+• Logs centralizados com retenção e alertas para erros 5xx, logins falhos e picos de tráfego.
+• Plano de resposta a incidentes, incluindo comunicação à ANPD e aos titulares.
+• Testes trimestrais de restauração e backup cifrado fora do provedor.
+• Rotação periódica de chaves e inventário de onde cada segredo está armazenado.
+• SSO, 2FA obrigatório, revisão trimestral de acessos e audit log ativo.
+• Code review obrigatório, CODEOWNERS em pastas sensíveis e commits assinados.
+• Regras para bots, validação do schema da API e alertas de ataque.
+• Admin e workers na rede privada; painel administrativo atrás do Cloudflare Access.
+• Pentest anual ou bug bounty, usando OWASP ASVS como meta.
+
+FOCO
+
+Construir arquiteturas sustentáveis, fortalecer times de engenharia e gerar valor técnico e de negócio a longo prazo.
+
+Principais áreas: Arquitetura de Software · Ruby on Rails · Desenvolvimento com IA · Segurança de Aplicações · Segurança de Infraestrutura · Liderança Técnica · Mentoria
