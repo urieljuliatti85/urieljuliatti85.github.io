@@ -10,6 +10,12 @@
   var T = root.dataset;
   var steps = [].slice.call(root.querySelectorAll('.ai-flow__steps li'));
   var profiles = [].slice.call(root.querySelectorAll('.ai-flow__profile'));
+  var profilesHeading = root.querySelector('.ai-flow__profiles-heading');
+  var profilesGrid = root.querySelector('.ai-flow__profiles');
+  var flowHeading = root.querySelector('.ai-flow__heading');
+  var flowFooter = root.querySelector('.ai-flow__footer');
+  var stagePicks = [].slice.call(root.querySelectorAll('.ai-flow__stage-pick'));
+  var stageSelect = root.querySelector('.ai-flow__stage-select');
   if (steps.length !== 6 || profiles.length !== 4) return;
 
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -27,16 +33,6 @@
     if (text != null) n.textContent = text;
     return n;
   }
-
-  /* ---------- perfis: corpo recolhível (usado no celular) ---------- */
-  profiles.forEach(function (p) {
-    var h4 = p.querySelector('h4');
-    var fold = html('div', 'ai-flow__fold');
-    var inner = html('div', 'ai-flow__fold-in');
-    while (h4.nextSibling) inner.appendChild(h4.nextSibling);
-    fold.appendChild(inner);
-    p.appendChild(fold);
-  });
 
   /* ---------- estrutura fixa ---------- */
   var callout = html('div', 'ai-belt__callout');
@@ -58,7 +54,9 @@
 
   var ctl = html('div', 'ai-belt__controls');
   var playBtn = html('button', 'ai-belt__btn', T.play); playBtn.type = 'button';
+  playBtn.classList.add('ai-belt__play');
   var cycBtn = html('button', 'ai-belt__btn', T.cycle); cycBtn.type = 'button';
+  cycBtn.classList.add('ai-belt__cycle');
   var lbl = html('label', 'ai-belt__check');
   var chk = document.createElement('input'); chk.type = 'checkbox'; chk.checked = true;
   lbl.appendChild(chk); lbl.appendChild(document.createTextNode(' ' + T.limit));
@@ -68,6 +66,9 @@
   var heading = root.querySelector('.ai-flow__heading');
   heading.parentNode.insertBefore(belt, heading.nextSibling);
   root.classList.add('is-belt');
+  var mobileStatus = html('div', 'ai-flow__mobile-status');
+  mobileStatus.hidden = true;
+  document.body.appendChild(mobileStatus);
 
   var hint = root.querySelector('.ai-flow__profiles-heading p');
   if (hint && T.pick) hint.textContent += ' ' + T.pick;
@@ -78,6 +79,16 @@
 
   function draw() {
     vertical = mq.matches;
+    if (profilesHeading && profilesGrid && flowHeading && flowFooter) {
+      if (mq.matches) {
+        root.insertBefore(profilesHeading, flowHeading);
+        root.insertBefore(profilesGrid, flowHeading);
+      } else {
+        root.insertBefore(profilesHeading, flowFooter);
+        root.insertBefore(profilesGrid, flowFooter);
+      }
+      root.classList.toggle('is-profile-preview', mq.matches);
+    }
     holder.textContent = '';
     holder.appendChild(callout);
     holder.appendChild(popup);
@@ -144,7 +155,17 @@
 
   /* ---------- trajetória ---------- */
   var d = 0, j = 0, dwell = 0, end = 0, phase = 0, prof = 0, mode = 'cycle';
-  var running = false, visible = true, last = 0, V = 95, userPlay = !reduce, hoveredStation = -1;
+  var running = false, inView = !('IntersectionObserver' in window), visible = inView && !document.hidden;
+  var last = 0, V = 95, userPlay = !reduce, hoveredStation = -1;
+
+  function placeCaption() {
+    if (mq.matches) mobileStatus.appendChild(cap);
+    else belt.insertBefore(cap, ctl);
+  }
+  function updateMobileStatus() {
+    mobileStatus.hidden = !mq.matches || !visible;
+    mobileStatus.style.setProperty('--flow-stage-color', getComputedStyle(root).getPropertyValue('--flow-stage-color').trim());
+  }
 
   function build() {
     var b = chk.checked;
@@ -217,12 +238,16 @@
     if (!list) return;
     clearTimeout(popupTimer);
     popupIn.textContent = '';
-    popupIn.className = 'ai-belt__popup-in review';
+    popupIn.className = 'ai-belt__popup-in review p' + prof;
     var head = html('div', 'ai-belt__popup-head');
     head.appendChild(html('span', 'ai-belt__badge', '04'));
     head.appendChild(html('strong', '', steps[3].querySelector('h4').textContent));
     popupIn.appendChild(head);
-    popupIn.appendChild(list.cloneNode(true));
+    var summary = html('ol', 'ai-flow__review-steps');
+    [].slice.call(list.children).forEach(function (item) {
+      summary.appendChild(html('li', '', item.dataset.popup));
+    });
+    popupIn.appendChild(summary);
     popup.classList.add('is-on');
     var sr = svg.getBoundingClientRect(), hr = holder.getBoundingClientRect();
     var box = stations[3].getBBox(), scale = sr.width / (vertical ? 340 : 680);
@@ -243,7 +268,7 @@
   function openHandoffPopup() {
     clearTimeout(popupTimer);
     popupIn.textContent = '';
-    popupIn.className = 'ai-belt__popup-in handoff';
+    popupIn.className = 'ai-belt__popup-in handoff p' + prof;
     var head = html('div', 'ai-belt__popup-head');
     head.appendChild(html('span', 'ai-belt__badge', '05'));
     head.appendChild(html('strong', '', steps[4].querySelector('h4').textContent));
@@ -308,6 +333,11 @@
     pkg.setAttribute('class', 'ai-belt__pkg' + (phase ? ' p' + prof : ''));
     pkgText.textContent = phase === 0 ? T.task :
       phase === 1 ? 'P' + prof : 'P' + prof + ' ' + (phase === 2 ? T.tested : T.merged);
+    root.dataset.activeProfile = prof;
+    updateMobileStatus();
+    profiles.forEach(function (p, i) { p.classList.toggle('is-current', i === prof); });
+    stagePicks.forEach(function (btn, i) { btn.setAttribute('aria-pressed', String(i === prof)); });
+    if (stageSelect) stageSelect.value = mode === 'fixed' ? String(prof) : '';
   }
   function reset() {
     d = 0; j = 0; dwell = 0; end = 0; phase = 0;
@@ -318,9 +348,18 @@
     var li = steps[i];
     return '0' + (i + 1) + ' ' + li.querySelector('h4').textContent + ': ' + li.querySelector('p').textContent;
   }
+  function followStage(i) {
+    if (!vertical || !visible || typeof i !== 'number') return;
+    var box = stations[i].getBoundingClientRect();
+    var y = box.top + box.height / 2;
+    if (y < 112 || y > window.innerHeight - 112) {
+      window.scrollTo({ top: Math.max(0, window.scrollY + y - window.innerHeight * .55), behavior: 'smooth' });
+    }
+  }
   function arrive(k) {
     clearOn();
     if (k === 'lane') { cap.textContent = T.lane; dwell = 1.6; return; }
+    followStage(k);
     stations[k].classList.add('is-on');
     if (k === 1) {
       phase = 1; paint(); markProfile(true);
@@ -331,7 +370,7 @@
       dwell = 3.4 + profiles[prof].querySelectorAll('li').length * 0.6;
       return;
     }
-    if (k === 3) { phase = 2; paint(); cap.textContent = stepText(k); openReviewPopup(); dwell = 5.2; return; }
+    if (k === 3) { phase = 2; paint(); cap.textContent = stepText(k); openReviewPopup(); dwell = 3.5; return; }
     if (k === 4 && chk.checked) { cap.textContent = stepText(k); openHandoffPopup(); dwell = 3.5; return; }
     if (k === 5) { phase = 3; paint(); }
     cap.textContent = (k === 4 && !chk.checked) ? T.nohand : stepText(k);
@@ -363,26 +402,39 @@
     if (want && !running) { running = true; last = performance.now(); requestAnimationFrame(frame); }
     else if (!want) running = false;
     playBtn.textContent = userPlay ? T.pause : T.play;
+    playBtn.dataset.playing = String(userPlay);
   }
 
   playBtn.addEventListener('click', function () { userPlay = !userPlay; sync(); });
   cycBtn.addEventListener('click', function () { mode = 'cycle'; build(); userPlay = true; sync(); });
   chk.addEventListener('change', build);
-  profiles.forEach(function (p, i) {
-    function choose() { mode = 'fixed'; prof = i; build(); markProfile(true); userPlay = true; sync(); }
-    var btn = p.querySelector('.ai-flow__pick');
-    if (btn) btn.addEventListener('click', function (e) { e.stopPropagation(); choose(); });
-    p.addEventListener('click', choose);
+  function selectProfile(i) { mode = 'fixed'; prof = i; build(); markProfile(true); userPlay = true; sync(); }
+  stagePicks.forEach(function (btn, i) {
+    btn.addEventListener('click', function () { selectProfile(i); });
+  });
+  if (stageSelect) stageSelect.addEventListener('change', function () {
+    if (stageSelect.value !== '') selectProfile(Number(stageSelect.value));
   });
 
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; sync(); }, { threshold: 0.15 }).observe(belt);
+    new IntersectionObserver(function (es) {
+      inView = es[0].intersectionRatio >= 0.15;
+      visible = inView && !document.hidden;
+      updateMobileStatus();
+      sync();
+    }, { threshold: 0.15 }).observe(belt);
   }
-  document.addEventListener('visibilitychange', function () { visible = !document.hidden; sync(); });
-  var onMq = function () { if (mq.matches !== vertical) { draw(); build(); } };
+  document.addEventListener('visibilitychange', function () { visible = inView && !document.hidden; updateMobileStatus(); sync(); });
+  var onMq = function () {
+    if (mq.matches !== vertical) {
+      draw(); build(); placeCaption(); updateMobileStatus();
+    }
+  };
   if (mq.addEventListener) mq.addEventListener('change', onMq); else mq.addListener(onMq);
 
   draw();
   build();
+  placeCaption();
+  updateMobileStatus();
   sync();
 })();

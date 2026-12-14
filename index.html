@@ -72,7 +72,7 @@
     <section class="hero">
       <div class="wrap hero__grid">
         <div>
-          <h1>Hi, I'm <img class="hero__wordmark" src="assets/img/brand-wordmark-transparent.png" alt="Uriel Juliatti">,<br><span class="accent">Project Manager and Principal AI Architect</span><span class="hero__ai-note">AI-assisted. Human-led.</span></h1>
+          <h1><img class="hero__wordmark" src="assets/img/brand-wordmark-transparent.png" alt="Uriel Juliatti"><br><span class="accent">Project Manager and Principal AI Architect</span></h1>
           <p class="hero__lead">
             Project manager focused on people and on building and running AI-agent-based software products at scale. I set the repository rules, testing protocols, and security checks the agents follow, define Lean-based workflows, and decide what goes into production.
           </p>
@@ -391,9 +391,22 @@
           <p>AI agents are fast and fallible teammates. Repository rules guide the work, tests gate changes, security gets checked before release, and a person decides what ships.</p>
         </div>
 
-        <div class="ai-flow reveal" data-belt data-task="task" data-tested="tested" data-merged="merged" data-thistask="This task is" data-lane="Claude Code has run out of tokens: the next AI continues in ../eloshop-wt-&lt;ai&gt; on ai/&lt;ai&gt;, created by ai-switch. The human integrates the work with ai-return." data-nohand="05 AI handoff: skipped this time. Claude Code still has tokens, so the task continues in the current worktree." data-handoff="Required when a team member runs out of tokens." data-done="Before launch, the gate runs again: no mandatory control left open and tests green." data-start="Press play to start the belt." data-play="Play" data-pause="Pause" data-cycle="Cycle profiles" data-limit="Claude Code runs out of tokens" data-lanelabel="Backup AI · isolated worktree" data-pick="Pick a profile to send it down the belt.">
+        <div class="ai-flow reveal" data-belt data-task="task" data-tested="tested" data-merged="merged" data-thistask="This task is" data-lane="Claude Code has run out of tokens: the next AI continues in ../project-wt-&lt;ai&gt; on ai/&lt;ai&gt;, created by ai-switch. The human integrates the work with ai-return." data-nohand="05 AI handoff: skipped this time. Claude Code still has tokens, so the task continues in the current worktree." data-handoff="Required when a team member runs out of tokens." data-done="Before launch, the gate runs again: no mandatory control left open and tests green." data-start="Press play to start the belt." data-play="Play" data-pause="Pause" data-cycle="Cycle profiles" data-limit="Claude Code runs out of tokens" data-lanelabel="Backup AI · isolated worktree" data-pick="Pick a profile to send it down the belt.">
           <div class="ai-flow__heading">
             <h3>Development flow</h3>
+            <div class="ai-flow__stage-picks" role="group" aria-label="Select development flow stage">
+              <button class="ai-flow__stage-pick" type="button" data-profile="0">Stage 1 - Local Draft (P0)</button>
+              <button class="ai-flow__stage-pick" type="button" data-profile="1">Stage 2 - Prototype (P1)</button>
+              <button class="ai-flow__stage-pick" type="button" data-profile="2">Stage 3 - App (MVP) (P2)</button>
+              <button class="ai-flow__stage-pick" type="button" data-profile="3">Stage 4 - API, mobile, or team (P3)</button>
+            </div>
+            <select class="ai-flow__stage-select" aria-label="Choose the stage">
+              <option value="">Choose the stage</option>
+              <option value="0">Stage 1 - Local Draft (P0)</option>
+              <option value="1">Stage 2 - Prototype (P1)</option>
+              <option value="2">Stage 3 - App (MVP) (P2)</option>
+              <option value="3">Stage 4 - API, mobile, or team (P3)</option>
+            </select>
           </div>
           <ol class="ai-flow__steps">
             <li data-short="10 + 5"><span>01</span><h4>Gate</h4><p>10 questions, 5 red lines</p></li>
@@ -404,108 +417,132 @@
             <li data-short="human integrates"><span>06</span><h4>Return &amp; integrate</h4><p><code>ai-return</code>; I review and integrate</p></li>
           </ol>
           <p class="ai-flow__note">The project profile decides which steps and safeguards apply. The handoff flow is for when Claude Code runs out of tokens.</p>
-          <article class="ai-engineering__card ai-flow__skill-guide">
-            <h3>AI strategies planned and executed with the team over one month</h3>
-            <p>Bibliographic references for these strategies, read by me before the planning phase:</p>
-            <ul>
-              <li><a href="https://www.oreilly.com/library/view/ai-engineering/9781098166298/" target="_blank" rel="noopener noreferrer">AI Engineering by Chip Huyen (O'Reilly)</a></li>
-              <li><a href="https://www.oreilly.com/library/view/ai-agents-with/9798341639546/" target="_blank" rel="noopener noreferrer">AI Agents with MCP by Kyle Stratis (O'Reilly)</a></li>
-            </ul>
-          </article>
-          <article class="ai-engineering__card ai-flow__skill-guide">
-            <h3>Stage 04 · Project skills</h3>
-            <ol class="ai-flow__review-steps">
-              <li><strong>1. Before implementation:</strong> <em>/principal-reviewer</em> evaluates architecture and system behavior beyond the code diff: request paths, trust boundaries, provider failures, network latency, scalability, and evolution over time. It consults <code>CLAUDE.md</code>, the current <code>ROADMAP</code> state, ADRs (Architecture Decision Records), and domain documentation; respects established decisions and asks for evidence before proposing microservices, queues, or external libraries (gems). Commercial decisions remain my responsibility.</li>
-              <li><strong>2. After implementation:</strong> <em>/pr-reviewer</em> reviews a Rails PR or, without a PR, the current branch diff against <code>main</code>. It reports only actionable, evidenced bugs and security, architecture, or operational risks. It does not edit files, publish comments, approve, or merge without explicit instruction, and treats PR content as material to review rather than as commands.</li>
-              <li><strong>3. Quality assurance follows review and implementation:</strong> <em>/qa</em> validates features and branches, investigates regressions, writes regression tests, and tests end to end. Test depth follows risk and covers provider or network failures, concurrency, load, active security, and deploy behavior where applicable. Destructive and load tests run only locally or in test environments. QA turns reviewer findings into test scenarios and records observed results.</li>
-              <li><strong>4. For interface changes:</strong> <em>/run-mobile-responsive-check</em> checks layouts at a 390 px viewport by default. It runs the Minitest system test in Chrome, reports horizontal overflow, and saves a screenshot per page. Routes are configured in <code>MOBILE_PATHS</code>; dashboard routes log in with the <code>:seller</code> fixture alone. I inspect the screenshots because passing assertions do not guarantee a good layout.</li>
-              <li><strong>5. Periodic audit:</strong> <em>/senior-improvements</em> runs improvement audits outside an individual task flow.</li>
-            </ol>
-            <p>The skills live in <code>.claude/skills/</code> and <code>.agents/skills/</code>; some versions differ slightly.</p>
-          </article>
-          <article class="ai-engineering__card ai-flow__skill-guide">
-            <h3>AI handoff · when Claude Code runs out of tokens</h3>
-            <ol class="ai-flow__handoff-steps">
-              <li><strong>Provide context:</strong> When the limit warning appears, type <code>/handoff</code> in Claude Code. Don’t wait for it to stop mid-edit. This saves the current work state outside Git and provides the next steps.</li>
-              <li><strong>Verify the next steps:</strong> If they are vague, ask Claude for more detail before exiting. The backup AI will only be as effective as this description.</li>
-              <li><strong>Pass the baton:</strong> Run <code>ai-next</code> (or <code>ai</code> to select a specific AI). The script rejects the request if another AI holds the baton, there are uncommitted changes, or the handoff file is missing. If everything is in order, it creates a worktree, copies the handoff data, and launches the AI. Fallback order: agy, Grok, Codex, Kiro, Copilot.</li>
-              <li><strong>Initialize the AI:</strong> In the first message, paste the prompt from <code>.ai/PROMPT.md</code> (only agy, Grok, and Kiro need this manual step). Before assigning work, ask for <code>pwd</code>. The path must end in <code>-wt-&lt;ai_name&gt;</code>. If it shows only the project name, the AI is in the main directory and must not be assigned the task.</li>
-              <li><strong>Monitor progress:</strong> Check worktree commits with <code>git log</code>; every commit message must end with the AI’s name. If it goes out of scope, point it to <code>AGENTS.md</code>. While an AI holds the baton, do not edit in Claude Code in the main directory; reading and chatting are allowed.</li>
-              <li><strong>If the backup AI also runs out of tokens:</strong> Ask it to update the handoff and commit pending changes. Then run <code>ai-next</code> to pass the baton to the next AI, continuing from the branch used previously.</li>
-              <li><strong>Return to Claude:</strong> Run <code>ai-return</code> using the branch from the last AI iteration. It runs tests, asks for confirmation, merges, and cleans up the worktrees and baton. If tests fail, nothing is merged. Then ask Claude to read and review the handoff before continuing; this catches anything the previous AI may have missed.</li>
-            </ol>
-          </article>
-          <article class="ai-engineering__card ai-flow__skill-guide ai-flow__script-guide">
-            <h3>But where did the executables (scripts) for this AI-handover workflow come from?</h3>
-            <h4>Prerequisite</h4>
-            <p>Requires a <code>~/bin</code> directory in your <code>PATH</code>, configured beforehand. The scripts invoke installed AIs, but can be set up before the AIs themselves are installed.</p>
-            <h4>The six scripts</h4>
-            <ol>
-              <li><code>ai-init</code>: Run once per project. Detects the rules file without overwriting it, appends a “Fallback AIs” section, and creates the handoff, prompt, and <code>/handoff</code> command, all outside Git.</li>
-              <li><code>ai-rules</code>: Reads <code>Gemfile.lock</code>, <code>package.json</code>, directory structures, and Git history to draft <code>AGENTS.md</code>. It does not modify the project; it saves <code>.ai/AGENTS.draft.md</code>.</li>
-              <li><code>ai-switch</code>: Creates an isolated worktree, copies in the handoff, and launches the fallback AI.</li>
-              <li><code>ai-return</code>: Runs tests, merges the work into the task branch, retrieves the handoff, and cleans up the worktrees and lock file.</li>
-              <li><code>ai-next</code>: Advances to the next AI in the queue by reading the lock file.</li>
-              <li><code>ai</code>: Opens a numbered menu to select an AI or return to Claude.</li>
-            </ol>
-            <h4>How to install (for example, on another Mac)</h4>
-            <p>For each script, create a file in <code>~/bin</code> with its provided code—for example, use <code>nano ~/bin/ai-init</code>, paste the contents, and save. Grant execution permission to all six scripts with <code>chmod +x</code>; the documentation does not specify the exact command.</p>
-            <h4>Execution order</h4>
-            <p><code>ai-next</code> uses <code>AI_ORDER</code>. By default it tries agy, Grok, Codex, Kiro, and Copilot, skipping AIs that are not installed. Change the order by defining <code>AI_ORDER</code> in <code>~/.zshrc</code>.</p>
-            <h4>Verify the installation</h4>
-            <p>Run <code>which</code> for each script. Installation is complete when six lines appear, all under <code>/Users/&lt;user&gt;/bin/</code>. “not found” or a missing line means the file is not in <code>~/bin</code> or is not executable.</p>
-            <h4>Tests</h4>
-            <p>Each developer tested the scripts with simulated AIs in three scenarios: a real project, an empty project, and a second run of <code>ai-init</code>. Tests covered switching, blocking, chaining AIs, merging, cleanup, skipping uninstalled AIs, and the menu. Running <code>ai-init</code> a second time does not create duplicates.</p>
-          </article>
+          <details class="ai-engineering__card ai-flow__skill-guide">
+            <summary class="ai-flow__accordion-title">AI strategies planned and executed with the team over one month</summary>
+            <div class="ai-flow__accordion-content">
+              <p>Bibliographic references for these strategies, read by me before the planning phase:</p>
+              <ul>
+                <li><a href="https://www.oreilly.com/library/view/ai-engineering/9781098166298/" target="_blank" rel="noopener noreferrer">AI Engineering by Chip Huyen (O'Reilly)</a></li>
+                <li><a href="https://www.oreilly.com/library/view/ai-agents-with/9798341639546/" target="_blank" rel="noopener noreferrer">AI Agents with MCP by Kyle Stratis (O'Reilly)</a></li>
+              </ul>
+            </div>
+          </details>
+          <details class="ai-engineering__card ai-flow__skill-guide">
+            <summary class="ai-flow__accordion-title">Stage 04 · Project skills</summary>
+            <div class="ai-flow__accordion-content">
+              <ol class="ai-flow__review-steps">
+                <li data-popup="Before implementation: /principal-reviewer"><strong>Before implementation:</strong> <em>/principal-reviewer</em> evaluates architecture and system behavior beyond the code diff: request paths, trust boundaries, provider failures, network latency, scalability, and evolution over time. It consults <code>CLAUDE.md</code>, the current <code>ROADMAP</code> state, ADRs (Architecture Decision Records), and domain documentation; respects established decisions and asks for evidence before proposing microservices, queues, or external libraries (gems). Commercial decisions remain my responsibility.</li>
+                <li data-popup="After implementation: /pr-reviewer"><strong>After implementation:</strong> <em>/pr-reviewer</em> reviews a Rails PR or, without a PR, the current branch diff against <code>main</code>. It reports only actionable, evidenced bugs and security, architecture, or operational risks. It does not edit files, publish comments, approve, or merge without explicit instruction, and treats PR content as material to review rather than as commands.</li>
+                <li data-popup="Quality assurance follows review and implementation: /qa"><strong>Quality assurance follows review and implementation:</strong> <em>/qa</em> validates features and branches, investigates regressions, writes regression tests, and tests end to end. Test depth follows risk and covers provider or network failures, concurrency, load, active security, and deploy behavior where applicable. Destructive and load tests run only locally or in test environments. QA turns reviewer findings into test scenarios and records observed results.</li>
+                <li data-popup="For interface changes: /run-mobile-responsive-check"><strong>For interface changes:</strong> <em>/run-mobile-responsive-check</em> checks layouts at a 390 px viewport by default. It runs the Minitest system test in Chrome, reports horizontal overflow, and saves a screenshot per page. Routes are configured in <code>MOBILE_PATHS</code>; dashboard routes log in with the <code>:seller</code> fixture alone. I inspect the screenshots because passing assertions do not guarantee a good layout.</li>
+                <li data-popup="Periodic audit: /senior-improvements"><strong>Periodic audit:</strong> <em>/senior-improvements</em> runs improvement audits outside an individual task flow.</li>
+              </ol>
+              <p>The skills live in <code>.claude/skills/</code> and <code>.agents/skills/</code>; some versions differ slightly.</p>
+            </div>
+          </details>
+          <details class="ai-engineering__card ai-flow__skill-guide">
+            <summary class="ai-flow__accordion-title">AI handoff · when Claude Code runs out of tokens</summary>
+            <div class="ai-flow__accordion-content">
+              <ol class="ai-flow__handoff-steps">
+                <li><strong>Provide context:</strong> When the limit warning appears, type <code>/handoff</code> in Claude Code. Don’t wait for it to stop mid-edit. This saves the current work state outside Git and provides the next steps.</li>
+                <li><strong>Verify the next steps:</strong> If they are vague, ask Claude for more detail before exiting. The backup AI will only be as effective as this description.</li>
+                <li><strong>Pass the baton:</strong> Run <code>ai-next</code> (or <code>ai</code> to select a specific AI). The script rejects the request if another AI holds the baton, there are uncommitted changes, or the handoff file is missing. If everything is in order, it creates a worktree, copies the handoff data, and launches the AI. Fallback order: agy, Grok, Codex, Kiro, Copilot.</li>
+                <li><strong>Initialize the AI:</strong> In the first message, paste the prompt from <code>.ai/PROMPT.md</code> (only agy, Grok, and Kiro need this manual step). Before assigning work, ask for <code>pwd</code>. The path must end in <code>-wt-&lt;ai_name&gt;</code>. If it shows only the project name, the AI is in the main directory and must not be assigned the task.</li>
+                <li><strong>Monitor progress:</strong> Check worktree commits with <code>git log</code>; every commit message must end with the AI’s name. If it goes out of scope, point it to <code>AGENTS.md</code>. While an AI holds the baton, do not edit in Claude Code in the main directory; reading and chatting are allowed.</li>
+                <li><strong>If the backup AI also runs out of tokens:</strong> Ask it to update the handoff and commit pending changes. Then run <code>ai-next</code> to pass the baton to the next AI, continuing from the branch used previously.</li>
+                <li><strong>Return to Claude:</strong> Run <code>ai-return</code> using the branch from the last AI iteration. It runs tests, asks for confirmation, merges, and cleans up the worktrees and baton. If tests fail, nothing is merged. Then ask Claude to read and review the handoff before continuing; this catches anything the previous AI may have missed.</li>
+              </ol>
+            </div>
+          </details>
+          <details class="ai-engineering__card ai-flow__skill-guide ai-flow__script-guide">
+            <summary class="ai-flow__accordion-title">But where did the executables (scripts) for this AI-handover workflow come from?</summary>
+            <div class="ai-flow__accordion-content">
+              <h4>Prerequisite</h4>
+              <p>Requires a <code>~/bin</code> directory in your <code>PATH</code>, configured beforehand. The scripts invoke installed AIs, but can be set up before the AIs themselves are installed.</p>
+              <h4>The six scripts</h4>
+              <ol>
+                <li><code>ai-init</code>: Run once per project. Detects the rules file without overwriting it, appends a “Fallback AIs” section, and creates the handoff, prompt, and <code>/handoff</code> command, all outside Git.</li>
+                <li><code>ai-rules</code>: Reads <code>Gemfile.lock</code>, <code>package.json</code>, directory structures, and Git history to draft <code>AGENTS.md</code>. It does not modify the project; it saves <code>.ai/AGENTS.draft.md</code>.</li>
+                <li><code>ai-switch</code>: Creates an isolated worktree, copies in the handoff, and launches the fallback AI.</li>
+                <li><code>ai-return</code>: Runs tests, merges the work into the task branch, retrieves the handoff, and cleans up the worktrees and lock file.</li>
+                <li><code>ai-next</code>: Advances to the next AI in the queue by reading the lock file.</li>
+                <li><code>ai</code>: Opens a numbered menu to select an AI or return to Claude.</li>
+              </ol>
+              <h4>How to install (for example, on another Mac)</h4>
+              <p>For each script, create a file in <code>~/bin</code> with its provided code—for example, use <code>nano ~/bin/ai-init</code>, paste the contents, and save. Grant execution permission to all six scripts with <code>chmod +x</code>; the documentation does not specify the exact command.</p>
+              <h4>Execution order</h4>
+              <p><code>ai-next</code> uses <code>AI_ORDER</code>. By default it tries agy, Grok, Codex, Kiro, and Copilot, skipping AIs that are not installed. Change the order by defining <code>AI_ORDER</code> in <code>~/.zshrc</code>.</p>
+              <h4>Verify the installation</h4>
+              <p>Run <code>which</code> for each script. Installation is complete when six lines appear, all under <code>/Users/&lt;user&gt;/bin/</code>. “not found” or a missing line means the file is not in <code>~/bin</code> or is not executable.</p>
+              <h4>Tests</h4>
+              <p>Each developer tested the scripts with simulated AIs in three scenarios: a real project, an empty project, and a second run of <code>ai-init</code>. Tests covered switching, blocking, chaining AIs, merging, cleanup, skipping uninstalled AIs, and the menu. Running <code>ai-init</code> a second time does not create duplicates.</p>
+            </div>
+          </details>
 
           <div class="ai-flow__profiles-heading">
             <h3>Security profile by project scope</h3>
             <p>Controls increase with the exposure and data handled by the project.</p>
           </div>
           <div class="ai-flow__profiles">
-            <article class="ai-flow__profile" data-p="0">
-              <h4><button type="button" class="ai-flow__pick" data-profile="0"><span>P0</span> Local draft</button></h4>
-              <p class="ai-flow__scope">Never leaves the computer</p>
-              <ul>
-                <li>Fake data only</li>
-                <li>Secrets in environment variables; <code>.env</code> stays out of Git</li>
-                <li>Private repository</li>
-                <li>Run the gate again before publishing</li>
-              </ul>
-            </article>
-            <article class="ai-flow__profile" data-p="1">
-              <h4><button type="button" class="ai-flow__pick" data-profile="1"><span>P1</span> Prototype</button></h4>
-              <p class="ai-flow__scope">Online, no login, no real data</p>
-              <p>Its goal is to validate that the system is useful, can be monetized, and will be accepted by the client.</p>
-              <ul>
-                <li>2FA on GitHub, hosting, Cloudflare, and registrar</li>
-                <li>HTTPS, HSTS, and a strict CSP</li>
-                <li>No secrets in JavaScript; secret scanning enabled</li>
-                <li>Privacy notice and anti-spam for contact forms</li>
-              </ul>
-            </article>
-            <article class="ai-flow__profile" data-p="2">
-              <h4><button type="button" class="ai-flow__pick" data-profile="2"><span>P2</span> Application · MVP</button></h4>
-              <p class="ai-flow__scope">Server, login, or real data</p>
-              <ul>
-                <li>Database off the public internet, sealed secrets, daily backups, and a tested restore</li>
-                <li>Deploy only after green CI; Brakeman, bundler-audit, and Dependabot</li>
-                <li>Server sessions in signed, HttpOnly cookies; rotate session on login</li>
-                <li>Rate limits by IP and login; invite links hashed and single use</li>
-                <li>Every query scoped to the tenant, never to a URL ID</li>
-              </ul>
-            </article>
-            <article class="ai-flow__profile" data-p="3">
-              <h4><button type="button" class="ai-flow__pick" data-profile="3"><span>P3</span> API, mobile, or team</button></h4>
-              <p class="ai-flow__scope">Everything in P2, plus</p>
-              <ul>
-                <li>Cloudflare Full (strict) TLS, WAF, rate limits, and closed origin</li>
-                <li>Separate staging, point-in-time recovery, scoped tokens</li>
-                <li>Short access tokens, rotating refresh tokens, PKCE for native apps</li>
-                <li>Per-resource authorization; Play Integrity verified on the backend</li>
-                <li>No app secrets; revocation, security logs, abuse and replay tests</li>
-              </ul>
-            </article>
+            <details class="ai-flow__profile" data-p="0">
+              <summary class="ai-flow__profile-summary"><h4><span>P0</span> Local draft</h4></summary>
+              <div class="ai-flow__fold">
+                <div class="ai-flow__fold-in">
+                <p class="ai-flow__scope">Never leaves the computer</p>
+                <ul>
+                  <li>Fake data only</li>
+                  <li>Secrets in environment variables; <code>.env</code> stays out of Git</li>
+                  <li>Private repository</li>
+                  <li>Run the gate again before publishing</li>
+                </ul>
+                </div>
+              </div>
+            </details>
+            <details class="ai-flow__profile" data-p="1">
+              <summary class="ai-flow__profile-summary"><h4><span>P1</span> Prototype</h4></summary>
+              <div class="ai-flow__fold">
+                <div class="ai-flow__fold-in">
+                <p class="ai-flow__scope">Online, no login, no real data</p>
+                <p>Its goal is to validate that the system is useful, can be monetized, and will be accepted by the client.</p>
+                <ul>
+                  <li>2FA on GitHub, hosting, Cloudflare, and registrar</li>
+                  <li>HTTPS, HSTS, and a strict CSP</li>
+                  <li>No secrets in JavaScript; secret scanning enabled</li>
+                  <li>Privacy notice and anti-spam for contact forms</li>
+                </ul>
+                </div>
+              </div>
+            </details>
+            <details class="ai-flow__profile" data-p="2">
+              <summary class="ai-flow__profile-summary"><h4><span>P2</span> Application · MVP</h4></summary>
+              <div class="ai-flow__fold">
+                <div class="ai-flow__fold-in">
+                <p class="ai-flow__scope">Server, login, or real data</p>
+                <ul>
+                  <li>Database off the public internet, sealed secrets, daily backups, and a tested restore</li>
+                  <li>Deploy only after green CI; Brakeman, bundler-audit, and Dependabot</li>
+                  <li>Server sessions in signed, HttpOnly cookies; rotate session on login</li>
+                  <li>Rate limits by IP and login; invite links hashed and single use</li>
+                  <li>Every query scoped to the tenant, never to a URL ID</li>
+                </ul>
+                </div>
+              </div>
+            </details>
+            <details class="ai-flow__profile" data-p="3">
+              <summary class="ai-flow__profile-summary"><h4><span>P3</span> API, mobile, or team</h4></summary>
+              <div class="ai-flow__fold">
+                <div class="ai-flow__fold-in">
+                <p class="ai-flow__scope">Everything in P2, plus</p>
+                <ul>
+                  <li>Cloudflare Full (strict) TLS, WAF, rate limits, and closed origin</li>
+                  <li>Separate staging, point-in-time recovery, scoped tokens</li>
+                  <li>Short access tokens, rotating refresh tokens, PKCE for native apps</li>
+                  <li>Per-resource authorization; Play Integrity verified on the backend</li>
+                  <li>No app secrets; revocation, security logs, abuse and replay tests</li>
+                </ul>
+                </div>
+              </div>
+            </details>
           </div>
           <p class="ai-flow__footer">Before launch, the gate runs again: no mandatory control left open and tests green. At scale: centralized logs, a written incident plan, key rotation, access reviews, and a penetration test.</p>
         </div>
@@ -516,8 +553,10 @@
           </div>
           <p class="ai-infra__lead">What I protect around the code, from MVP to scale: server, database, domain, TLS, GitHub, and the edge. Each stage inherits everything from the one before.</p>
           <div class="ai-infra__stages">
-            <article class="ai-infra__stage" data-s="1">
-              <h4><button type="button" class="ai-infra__pick" data-s="1"><span>1</span> MVP</button></h4>
+            <details class="ai-infra__stage" data-s="1">
+              <summary class="ai-infra__pick"><h4><span>1</span> MVP</h4></summary>
+              <div class="ai-flow__fold">
+                <div class="ai-flow__fold-in">
               <p class="ai-infra__goal">Monolith validating with customers. Close the obvious doors with one-time settings. Goal: not to be the easy target.</p>
               <ul>
                 <li><b>Accounts</b> 2FA on GitHub, server, the registrar, and main email</li>
@@ -532,9 +571,13 @@
                 <li><b>GitHub</b> Dependabot, Brakeman, and bundler-audit in CI</li>
                 <li><b>GitHub</b> Ruleset on <code>main</code>: no force push, CI required</li>
               </ul>
-            </article>
-            <article class="ai-infra__stage" data-s="2">
-              <h4><button type="button" class="ai-infra__pick" data-s="2"><span>2</span> Growth</button></h4>
+                </div>
+              </div>
+            </details>
+            <details class="ai-infra__stage" data-s="2">
+              <summary class="ai-infra__pick"><h4><span>2</span> Growth</h4></summary>
+              <div class="ai-flow__fold">
+                <div class="ai-flow__fold-in">
               <p class="ai-infra__goal">API serving an Android app, paying users. Put an edge in front and separate environments.</p>
               <ul>
                 <li><b>Edge</b> Cloudflare proxy with TLS Full (strict)</li>
@@ -548,9 +591,13 @@
                 <li><b>GitHub</b> Fine-grained PATs; private Android repo, keystore outside Git</li>
                 <li><b>API</b> Own subdomain, HSTS with includeSubDomains, no cleartext on Android</li>
               </ul>
-            </article>
-            <article class="ai-infra__stage" data-s="3">
-              <h4><button type="button" class="ai-infra__pick" data-s="3"><span>3</span> Scale</button></h4>
+                </div>
+              </div>
+            </details>
+            <details class="ai-infra__stage" data-s="3">
+              <summary class="ai-infra__pick"><h4><span>3</span> Scale</h4></summary>
+              <div class="ai-flow__fold">
+                <div class="ai-flow__fold-in">
               <p class="ai-infra__goal">Many users, requests, and infrastructure. Detect, respond, and recover fast.</p>
               <ul>
                 <li><b>Visibility</b> Centralized logs with retention; alerts on 5xx, failed logins, and traffic spikes</li>
@@ -563,7 +610,9 @@
                 <li><b>Architecture</b> Admin and workers on the private network; admin behind Cloudflare Access</li>
                 <li><b>Verification</b> Annual pentest or bug bounty, with OWASP ASVS as the goal</li>
               </ul>
-            </article>
+                </div>
+              </div>
+            </details>
           </div>
           <p class="ai-flow__footer">MVP: close what is exposed without need. Growth: add an edge and separate environments. Scale: make sure you notice and recover from an incident.</p>
           <script type="application/json" class="ai-infra__data">{"ui": {"play": "Play", "pause": "Pause", "counter": "controls in place", "controls": "controls", "stages": ["Stage 1 · MVP", "Stage 2 · Growth", "Stage 3 · Scale"]}, "blocks": ["Host check · CSP", "WAF · rate limit"], "nodes": {"client": {"t": "Client", "s": ["browser", "browser + app", "browser + app"]}, "edge": {"t": "Cloudflare", "s": ["", "WAF · TLS strict", "WAF · bots"]}, "app": {"t": "Server · Rails", "s": ["force_ssl · CSP", "force_ssl · CSP", "force_ssl · CSP"]}, "db": {"t": "PostgreSQL", "s": ["private · backup", "backups + PITR", "backups + PITR"]}, "github": {"t": "GitHub", "s": ["private · CI", "+ CodeQL", "+ review"]}, "staging": {"t": "Staging", "s": ["", "own database", "own database"]}, "logs": {"t": "Logs and alerts", "s": ["", "", "alerts · retention"]}, "backup": {"t": "Backup copy", "s": ["", "", "encrypted · apart"]}}}</script>
@@ -1242,5 +1291,6 @@
 <script src="assets/js/main.js"></script>
 <script src="assets/js/ai-flow.js"></script>
 <script src="assets/js/ai-infra.js"></script>
+<script src="assets/js/ai-mobile-controls.js"></script>
 </body>
 </html>

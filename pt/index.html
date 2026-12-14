@@ -72,7 +72,7 @@
     <section class="hero">
       <div class="wrap hero__grid">
         <div>
-          <h1>Olá, sou o <img class="hero__wordmark" src="../assets/img/brand-wordmark-transparent.png" alt="Uriel Juliatti">,<br><span class="accent">Gerente de Projetos e Principal AI Architect</span><span class="hero__ai-note">IA como apoio. Decisão humana.</span></h1>
+          <h1><img class="hero__wordmark" src="../assets/img/brand-wordmark-transparent.png" alt="Uriel Juliatti"><br><span class="accent">Project Manager and Principal AI Architect</span></h1>
           <p class="hero__lead">
             Construo produtos Ruby on Rails com agentes de IA orientados por regras
             do repositório, testes e verificações de segurança. Eu reviso o trabalho
@@ -409,9 +409,22 @@
           <p>Agentes de IA são colegas rápidos e falíveis. As regras vivem no repositório, os testes servem de critério, a segurança é verificada antes da entrega e uma pessoa decide o que vai para produção.</p>
         </div>
 
-        <div class="ai-flow reveal" data-belt data-task="tarefa" data-tested="testado" data-merged="integrado" data-thistask="Esta tarefa é" data-lane="Claude Code ficou sem tokens: a próxima IA continua em ../eloshop-wt-&lt;ia&gt;, no branch ai/&lt;ia&gt;, criado por ai-switch. Você integra o trabalho com ai-return." data-nohand="05 Passagem para outra IA: pulada desta vez. Claude Code ainda tem tokens, então a tarefa continua na worktree atual." data-handoff="Obrigatório quando alguém da equipe fica sem tokens." data-done="Antes do lançamento, a validação roda novamente: nenhum controle obrigatório em aberto e testes verdes." data-start="Pressione reproduzir para iniciar a esteira." data-play="Reproduzir" data-pause="Pausar" data-cycle="Alternar perfis" data-limit="Claude Code fica sem tokens" data-lanelabel="IA alternativa · worktree isolada" data-pick="Escolha um perfil para enviá-lo pela esteira.">
+        <div class="ai-flow reveal" data-belt data-task="tarefa" data-tested="testado" data-merged="integrado" data-thistask="Esta tarefa é" data-lane="Claude Code ficou sem tokens: a próxima IA continua em ../project-wt-&lt;ia&gt;, no branch ai/&lt;ia&gt;, criado por ai-switch. Você integra o trabalho com ai-return." data-nohand="05 Passagem para outra IA: pulada desta vez. Claude Code ainda tem tokens, então a tarefa continua na worktree atual." data-handoff="Obrigatório quando alguém da equipe fica sem tokens." data-done="Antes do lançamento, a validação roda novamente: nenhum controle obrigatório em aberto e testes verdes." data-start="Pressione reproduzir para iniciar a esteira." data-play="Reproduzir" data-pause="Pausar" data-cycle="Alternar perfis" data-limit="Claude Code fica sem tokens" data-lanelabel="IA alternativa · worktree isolada" data-pick="Escolha um perfil para enviá-lo pela esteira.">
           <div class="ai-flow__heading">
             <h3>Fluxo de desenvolvimento</h3>
+            <div class="ai-flow__stage-picks" role="group" aria-label="Selecionar estágio do fluxo de desenvolvimento">
+              <button class="ai-flow__stage-pick" type="button" data-profile="0">Estágio 1 - Rascunho local (P0)</button>
+              <button class="ai-flow__stage-pick" type="button" data-profile="1">Estágio 2 - Protótipo (P1)</button>
+              <button class="ai-flow__stage-pick" type="button" data-profile="2">Estágio 3 - Aplicação (MVP) (P2)</button>
+              <button class="ai-flow__stage-pick" type="button" data-profile="3">Estágio 4 - API, mobile ou equipe (P3)</button>
+            </div>
+            <select class="ai-flow__stage-select" aria-label="Escolha o estágio">
+              <option value="">Escolha o estágio</option>
+              <option value="0">Estágio 1 - Rascunho local (P0)</option>
+              <option value="1">Estágio 2 - Protótipo (P1)</option>
+              <option value="2">Estágio 3 - Aplicação (MVP) (P2)</option>
+              <option value="3">Estágio 4 - API, mobile ou equipe (P3)</option>
+            </select>
           </div>
           <ol class="ai-flow__steps">
             <li data-short="10 + 5"><span>01</span><h4>Validação</h4><p>10 perguntas, 5 limites inegociáveis</p></li>
@@ -422,108 +435,132 @@
             <li data-short="integração humana"><span>06</span><h4>Retorno e integração</h4><p><code>ai-return</code>; eu reviso e integro</p></li>
           </ol>
           <p class="ai-flow__note">O perfil do projeto define quais etapas e proteções se aplicam. O fluxo de passagem é usado quando Claude Code fica sem tokens.</p>
-          <article class="ai-engineering__card ai-flow__skill-guide">
-            <h3>Estratégias de IA planejadas e executadas com a equipe ao longo de um mês</h3>
-            <p>Referências bibliográficas dessas estratégias, lidas por mim antes da fase de planejamento:</p>
-            <ul>
-              <li><a href="https://www.oreilly.com/library/view/ai-engineering/9781098166298/" target="_blank" rel="noopener noreferrer">AI Engineering, de Chip Huyen (O'Reilly)</a></li>
-              <li><a href="https://www.oreilly.com/library/view/ai-agents-with/9798341639546/" target="_blank" rel="noopener noreferrer">AI Agents with MCP, de Kyle Stratis (O'Reilly)</a></li>
-            </ul>
-          </article>
-          <article class="ai-engineering__card ai-flow__skill-guide">
-            <h3>Etapa 04 · Skills do projeto</h3>
-            <ol class="ai-flow__review-steps">
-              <li><strong>1. Antes da implementação:</strong> <em>/principal-reviewer</em> avalia a arquitetura e o comportamento do sistema para além do diff: caminhos das requisições, fronteiras de confiança, falhas de provedores, latência de rede, escalabilidade e evolução ao longo do tempo. Consulta o <code>CLAUDE.md</code>, o estado atual do <code>ROADMAP</code>, ADRs (registros de decisões de arquitetura) e a documentação do domínio; respeita decisões estabelecidas e pede evidências antes de propor microsserviços, filas ou bibliotecas externas (gems). As decisões comerciais são minha responsabilidade.</li>
-              <li><strong>2. Depois da implementação:</strong> <em>/pr-reviewer</em> revisa um PR Rails ou, sem PR, o diff da branch atual contra <code>main</code>. Aponta somente bugs e riscos de segurança, arquitetura ou operação que sejam acionáveis e tenham evidências. Não altera arquivos, publica comentários, aprova nem faz merge sem instrução explícita; trata o conteúdo do PR como material a revisar, não como comandos.</li>
-              <li><strong>3. Garantia de qualidade após revisão e implementação:</strong> <em>/qa</em> valida funcionalidades e branches, investiga regressões, escreve testes de regressão e testa de ponta a ponta. A profundidade acompanha o risco e cobre falhas de provedores ou rede, concorrência, carga, segurança ativa e comportamento durante deploy, quando aplicável. Testes destrutivos e de carga só rodam localmente ou em ambientes de teste. QA transforma riscos apontados pelos revisores em cenários de teste e registra os resultados observados.</li>
-              <li><strong>4. Para mudanças de interface:</strong> <em>/run-mobile-responsive-check</em> verifica os layouts em uma viewport de 390 px por padrão. Executa o teste de sistema do Minitest no Chrome, aponta overflow horizontal e salva um screenshot por página. As rotas são definidas em <code>MOBILE_PATHS</code>; rotas do painel fazem login somente com o fixture <code>:seller</code>. Eu olho os screenshots porque passar nas asserções não garante um bom layout.</li>
-              <li><strong>5. Auditoria periódica:</strong> <em>/senior-improvements</em> realiza auditorias de melhorias fora do fluxo de uma tarefa específica.</li>
-            </ol>
-            <p>As skills ficam em <code>.claude/skills/</code> e <code>.agents/skills/</code>; algumas versões têm pequenas diferenças.</p>
-          </article>
-          <article class="ai-engineering__card ai-flow__skill-guide">
-            <h3>Passagem para outra IA · quando Claude Code fica sem tokens</h3>
-            <ol class="ai-flow__handoff-steps">
-              <li><strong>Forneça contexto:</strong> quando aparecer o aviso de limite, digite <code>/handoff</code> no Claude Code. Não espere a IA parar no meio de uma edição. Isso salva o estado atual do trabalho fora do Git e fornece os próximos passos.</li>
-              <li><strong>Confira os próximos passos:</strong> se estiverem vagos, peça mais detalhes ao Claude antes de sair. A eficácia da IA alternativa depende da qualidade dessa descrição.</li>
-              <li><strong>Passe o bastão:</strong> execute <code>ai-next</code> (ou <code>ai</code> para escolher uma IA específica). O script rejeita a solicitação se outra IA já estiver com o bastão, houver alterações sem commit ou o arquivo de handoff não existir. Se estiver tudo certo, cria uma worktree, copia os dados do handoff e inicia a IA. Ordem alternativa: agy, Grok, Codex, Kiro e Copilot.</li>
-              <li><strong>Inicialize a IA:</strong> na primeira mensagem, cole o prompt de <code>.ai/PROMPT.md</code> (somente agy, Grok e Kiro precisam dessa etapa manual). Antes de atribuir uma tarefa, pergunte o diretório atual com <code>pwd</code>. O caminho deve terminar em <code>-wt-&lt;nome_da_ia&gt;</code>. Se mostrar apenas o nome do projeto, a IA está no diretório principal e não deve receber a tarefa.</li>
-              <li><strong>Acompanhe o progresso:</strong> confira os commits da worktree com <code>git log</code>; toda mensagem de commit deve terminar com o nome da IA. Se ela sair do escopo, indique as regras em <code>AGENTS.md</code>. Enquanto uma IA estiver com o bastão, não faça edições com Claude Code no diretório principal; leitura e conversa estão liberadas.</li>
-              <li><strong>Se a IA alternativa também ficar sem tokens:</strong> peça que atualize o handoff e faça commit das alterações pendentes. Depois, execute <code>ai-next</code> para passar o bastão à próxima IA, continuando a partir do branch usado anteriormente.</li>
-              <li><strong>Volte ao Claude:</strong> execute <code>ai-return</code> usando o branch da última iteração da IA. O script roda os testes, pede confirmação, faz o merge e limpa as worktrees e o bastão. Se os testes falharem, nada é integrado. Depois, peça ao Claude para ler e revisar o handoff antes de continuar; essa revisão detecta o que a IA anterior talvez não tenha percebido.</li>
-            </ol>
-          </article>
-          <article class="ai-engineering__card ai-flow__skill-guide ai-flow__script-guide">
-            <h3>Mas de onde vieram os executáveis (scripts) desse fluxo de passagem entre IAs?</h3>
-            <h4>Pré-requisito</h4>
-            <p>É necessário ter o diretório <code>~/bin</code> no <code>PATH</code>, configurado previamente. Os scripts chamam as IAs instaladas, mas podem ser preparados antes da instalação das próprias IAs.</p>
-            <h4>Os seis scripts</h4>
-            <ol>
-              <li><code>ai-init</code>: execute uma vez por projeto. Detecta o arquivo de regras sem sobrescrevê-lo, acrescenta a seção “Fallback AIs” e cria o handoff, o prompt e o comando <code>/handoff</code>, tudo fora do Git.</li>
-              <li><code>ai-rules</code>: lê <code>Gemfile.lock</code>, <code>package.json</code>, a estrutura de diretórios e o histórico do Git para gerar um rascunho de <code>AGENTS.md</code>. Não altera o projeto; salva o rascunho em <code>.ai/AGENTS.draft.md</code>.</li>
-              <li><code>ai-switch</code>: cria uma worktree isolada, copia o handoff para ela e inicia a IA alternativa.</li>
-              <li><code>ai-return</code>: roda os testes, integra o trabalho ao branch da tarefa, recupera o handoff e limpa as worktrees e o arquivo de bloqueio.</li>
-              <li><code>ai-next</code>: avança para a próxima IA da fila lendo o arquivo de bloqueio.</li>
-              <li><code>ai</code>: abre um menu numerado para escolher uma IA ou voltar ao Claude.</li>
-            </ol>
-            <h4>Como instalar (por exemplo, em outro Mac)</h4>
-            <p>Crie um arquivo em <code>~/bin</code> para cada script, com o código correspondente — por exemplo, execute <code>nano ~/bin/ai-init</code>, cole o conteúdo e salve. Dê permissão de execução aos seis scripts com <code>chmod +x</code>; a documentação extraída não especifica o comando completo.</p>
-            <h4>Ordem de execução</h4>
-            <p><code>ai-next</code> usa a variável <code>AI_ORDER</code>. Por padrão, tenta agy, Grok, Codex, Kiro e Copilot, ignorando as IAs que não estiverem instaladas. Para mudar a ordem, defina <code>AI_ORDER</code> no arquivo <code>~/.zshrc</code>.</p>
-            <h4>Verifique a instalação</h4>
-            <p>Execute <code>which</code> para cada script. A instalação está completa quando aparecem seis linhas, todas dentro de <code>/Users/&lt;usuário&gt;/bin/</code>. “not found” ou uma linha ausente indica que o arquivo não foi criado em <code>~/bin</code> ou não é executável.</p>
-            <h4>Testes</h4>
-            <p>Cada pessoa desenvolvedora testou os scripts com IAs simuladas em três cenários: um projeto real, um projeto vazio e uma segunda execução de <code>ai-init</code>. Os testes cobriram troca, bloqueio, encadeamento de IAs, merge, limpeza, salto de IAs não instaladas e o menu. Executar <code>ai-init</code> novamente não gera duplicações.</p>
-          </article>
+          <details class="ai-engineering__card ai-flow__skill-guide">
+            <summary class="ai-flow__accordion-title">Estratégias de IA planejadas e executadas com a equipe ao longo de um mês</summary>
+            <div class="ai-flow__accordion-content">
+              <p>Referências bibliográficas dessas estratégias, lidas por mim antes da fase de planejamento:</p>
+              <ul>
+                <li><a href="https://www.oreilly.com/library/view/ai-engineering/9781098166298/" target="_blank" rel="noopener noreferrer">AI Engineering, de Chip Huyen (O'Reilly)</a></li>
+                <li><a href="https://www.oreilly.com/library/view/ai-agents-with/9798341639546/" target="_blank" rel="noopener noreferrer">AI Agents with MCP, de Kyle Stratis (O'Reilly)</a></li>
+              </ul>
+            </div>
+          </details>
+          <details class="ai-engineering__card ai-flow__skill-guide">
+            <summary class="ai-flow__accordion-title">Etapa 04 · Skills do projeto</summary>
+            <div class="ai-flow__accordion-content">
+              <ol class="ai-flow__review-steps">
+                <li data-popup="Antes da implementação: /principal-reviewer"><strong>Antes da implementação:</strong> <em>/principal-reviewer</em> avalia a arquitetura e o comportamento do sistema para além do diff: caminhos das requisições, fronteiras de confiança, falhas de provedores, latência de rede, escalabilidade e evolução ao longo do tempo. Consulta o <code>CLAUDE.md</code>, o estado atual do <code>ROADMAP</code>, ADRs (registros de decisões de arquitetura) e a documentação do domínio; respeita decisões estabelecidas e pede evidências antes de propor microsserviços, filas ou bibliotecas externas (gems). As decisões comerciais são minha responsabilidade.</li>
+                <li data-popup="Depois da implementação: /pr-reviewer"><strong>Depois da implementação:</strong> <em>/pr-reviewer</em> revisa um PR Rails ou, sem PR, o diff da branch atual contra <code>main</code>. Aponta somente bugs e riscos de segurança, arquitetura ou operação que sejam acionáveis e tenham evidências. Não altera arquivos, publica comentários, aprova nem faz merge sem instrução explícita; trata o conteúdo do PR como material a revisar, não como comandos.</li>
+                <li data-popup="Garantia de qualidade após revisão e implementação: /qa"><strong>Garantia de qualidade após revisão e implementação:</strong> <em>/qa</em> valida funcionalidades e branches, investiga regressões, escreve testes de regressão e testa de ponta a ponta. A profundidade acompanha o risco e cobre falhas de provedores ou rede, concorrência, carga, segurança ativa e comportamento durante deploy, quando aplicável. Testes destrutivos e de carga só rodam localmente ou em ambientes de teste. QA transforma riscos apontados pelos revisores em cenários de teste e registra os resultados observados.</li>
+                <li data-popup="Para mudanças de interface: /run-mobile-responsive-check"><strong>Para mudanças de interface:</strong> <em>/run-mobile-responsive-check</em> verifica os layouts em uma viewport de 390 px por padrão. Executa o teste de sistema do Minitest no Chrome, aponta overflow horizontal e salva um screenshot por página. As rotas são definidas em <code>MOBILE_PATHS</code>; rotas do painel fazem login somente com o fixture <code>:seller</code>. Eu olho os screenshots porque passar nas asserções não garante um bom layout.</li>
+                <li data-popup="Auditoria periódica: /senior-improvements"><strong>Auditoria periódica:</strong> <em>/senior-improvements</em> realiza auditorias de melhorias fora do fluxo de uma tarefa específica.</li>
+              </ol>
+              <p>As skills ficam em <code>.claude/skills/</code> e <code>.agents/skills/</code>; algumas versões têm pequenas diferenças.</p>
+            </div>
+          </details>
+          <details class="ai-engineering__card ai-flow__skill-guide">
+            <summary class="ai-flow__accordion-title">Passagem para outra IA · quando Claude Code fica sem tokens</summary>
+            <div class="ai-flow__accordion-content">
+              <ol class="ai-flow__handoff-steps">
+                <li><strong>Forneça contexto:</strong> quando aparecer o aviso de limite, digite <code>/handoff</code> no Claude Code. Não espere a IA parar no meio de uma edição. Isso salva o estado atual do trabalho fora do Git e fornece os próximos passos.</li>
+                <li><strong>Confira os próximos passos:</strong> se estiverem vagos, peça mais detalhes ao Claude antes de sair. A eficácia da IA alternativa depende da qualidade dessa descrição.</li>
+                <li><strong>Passe o bastão:</strong> execute <code>ai-next</code> (ou <code>ai</code> para escolher uma IA específica). O script rejeita a solicitação se outra IA já estiver com o bastão, houver alterações sem commit ou o arquivo de handoff não existir. Se estiver tudo certo, cria uma worktree, copia os dados do handoff e inicia a IA. Ordem alternativa: agy, Grok, Codex, Kiro e Copilot.</li>
+                <li><strong>Inicialize a IA:</strong> na primeira mensagem, cole o prompt de <code>.ai/PROMPT.md</code> (somente agy, Grok e Kiro precisam dessa etapa manual). Antes de atribuir uma tarefa, pergunte o diretório atual com <code>pwd</code>. O caminho deve terminar em <code>-wt-&lt;nome_da_ia&gt;</code>. Se mostrar apenas o nome do projeto, a IA está no diretório principal e não deve receber a tarefa.</li>
+                <li><strong>Acompanhe o progresso:</strong> confira os commits da worktree com <code>git log</code>; toda mensagem de commit deve terminar com o nome da IA. Se ela sair do escopo, indique as regras em <code>AGENTS.md</code>. Enquanto uma IA estiver com o bastão, não faça edições com Claude Code no diretório principal; leitura e conversa estão liberadas.</li>
+                <li><strong>Se a IA alternativa também ficar sem tokens:</strong> peça que atualize o handoff e faça commit das alterações pendentes. Depois, execute <code>ai-next</code> para passar o bastão à próxima IA, continuando a partir do branch usado anteriormente.</li>
+                <li><strong>Volte ao Claude:</strong> execute <code>ai-return</code> usando o branch da última iteração da IA. O script roda os testes, pede confirmação, faz o merge e limpa as worktrees e o bastão. Se os testes falharem, nada é integrado. Depois, peça ao Claude para ler e revisar o handoff antes de continuar; essa revisão detecta o que a IA anterior talvez não tenha percebido.</li>
+              </ol>
+            </div>
+          </details>
+          <details class="ai-engineering__card ai-flow__skill-guide ai-flow__script-guide">
+            <summary class="ai-flow__accordion-title">Mas de onde vieram os executáveis (scripts) desse fluxo de passagem entre IAs?</summary>
+            <div class="ai-flow__accordion-content">
+              <h4>Pré-requisito</h4>
+              <p>É necessário ter o diretório <code>~/bin</code> no <code>PATH</code>, configurado previamente. Os scripts chamam as IAs instaladas, mas podem ser preparados antes da instalação das próprias IAs.</p>
+              <h4>Os seis scripts</h4>
+              <ol>
+                <li><code>ai-init</code>: execute uma vez por projeto. Detecta o arquivo de regras sem sobrescrevê-lo, acrescenta a seção “Fallback AIs” e cria o handoff, o prompt e o comando <code>/handoff</code>, tudo fora do Git.</li>
+                <li><code>ai-rules</code>: lê <code>Gemfile.lock</code>, <code>package.json</code>, a estrutura de diretórios e o histórico do Git para gerar um rascunho de <code>AGENTS.md</code>. Não altera o projeto; salva o rascunho em <code>.ai/AGENTS.draft.md</code>.</li>
+                <li><code>ai-switch</code>: cria uma worktree isolada, copia o handoff para ela e inicia a IA alternativa.</li>
+                <li><code>ai-return</code>: roda os testes, integra o trabalho ao branch da tarefa, recupera o handoff e limpa as worktrees e o arquivo de bloqueio.</li>
+                <li><code>ai-next</code>: avança para a próxima IA da fila lendo o arquivo de bloqueio.</li>
+                <li><code>ai</code>: abre um menu numerado para escolher uma IA ou voltar ao Claude.</li>
+              </ol>
+              <h4>Como instalar (por exemplo, em outro Mac)</h4>
+              <p>Crie um arquivo em <code>~/bin</code> para cada script, com o código correspondente — por exemplo, execute <code>nano ~/bin/ai-init</code>, cole o conteúdo e salve. Dê permissão de execução aos seis scripts com <code>chmod +x</code>; a documentação extraída não especifica o comando completo.</p>
+              <h4>Ordem de execução</h4>
+              <p><code>ai-next</code> usa a variável <code>AI_ORDER</code>. Por padrão, tenta agy, Grok, Codex, Kiro e Copilot, ignorando as IAs que não estiverem instaladas. Para mudar a ordem, defina <code>AI_ORDER</code> no arquivo <code>~/.zshrc</code>.</p>
+              <h4>Verifique a instalação</h4>
+              <p>Execute <code>which</code> para cada script. A instalação está completa quando aparecem seis linhas, todas dentro de <code>/Users/&lt;usuário&gt;/bin/</code>. “not found” ou uma linha ausente indica que o arquivo não foi criado em <code>~/bin</code> ou não é executável.</p>
+              <h4>Testes</h4>
+              <p>Cada pessoa desenvolvedora testou os scripts com IAs simuladas em três cenários: um projeto real, um projeto vazio e uma segunda execução de <code>ai-init</code>. Os testes cobriram troca, bloqueio, encadeamento de IAs, merge, limpeza, salto de IAs não instaladas e o menu. Executar <code>ai-init</code> novamente não gera duplicações.</p>
+            </div>
+          </details>
 
           <div class="ai-flow__profiles-heading">
             <h3>Perfil de segurança por escopo</h3>
             <p>Os controles aumentam conforme a exposição e os dados tratados pelo projeto.</p>
           </div>
           <div class="ai-flow__profiles">
-            <article class="ai-flow__profile" data-p="0">
-              <h4><button type="button" class="ai-flow__pick" data-profile="0"><span>P0</span> Rascunho local</button></h4>
-              <p class="ai-flow__scope">Não sai do computador</p>
-              <ul>
-                <li>Somente dados fictícios</li>
-                <li>Segredos em variáveis de ambiente; <code>.env</code> fora do Git</li>
-                <li>Repositório privado</li>
-                <li>Executar a validação novamente antes de publicar</li>
-              </ul>
-            </article>
-            <article class="ai-flow__profile" data-p="1">
-              <h4><button type="button" class="ai-flow__pick" data-profile="1"><span>P1</span> Protótipo</button></h4>
-              <p class="ai-flow__scope">Online, sem login e sem dados reais</p>
-              <p>O objetivo é validar se o sistema será útil, poderá ser monetizado e será aceito pelo cliente.</p>
-              <ul>
-                <li>2FA no GitHub, hospedagem, Cloudflare e registrador</li>
-                <li>HTTPS, HSTS e CSP restritiva</li>
-                <li>Sem segredos no JavaScript; varredura de segredos ativa</li>
-                <li>Aviso de privacidade e antispam nos formulários</li>
-              </ul>
-            </article>
-            <article class="ai-flow__profile" data-p="2">
-              <h4><button type="button" class="ai-flow__pick" data-profile="2"><span>P2</span> Aplicação · MVP</button></h4>
-              <p class="ai-flow__scope">Servidor, login ou dados reais</p>
-              <ul>
-                <li>Banco fora da internet pública, segredos protegidos, cópia de segurança diária e restauração testada</li>
-                <li>Deploy somente com CI verde; Brakeman, bundler-audit e Dependabot</li>
-                <li>Sessões no servidor, em cookies assinados e HttpOnly; renovar ao fazer login</li>
-                <li>Limites por IP e login; convites com hash e uso único</li>
-                <li>Toda consulta limitada ao tenant, nunca ao ID da URL</li>
-              </ul>
-            </article>
-            <article class="ai-flow__profile" data-p="3">
-              <h4><button type="button" class="ai-flow__pick" data-profile="3"><span>P3</span> API, mobile ou equipe</button></h4>
-              <p class="ai-flow__scope">Tudo do P2, mais</p>
-              <ul>
-                <li>Cloudflare com TLS Full (estrito), WAF, limites de requisição e origem fechada</li>
-                <li>Ambiente de homologação separado, recuperação em um ponto no tempo e tokens com escopo</li>
-                <li>Tokens de acesso curtos e tokens de atualização com rotação, além de PKCE em apps nativos</li>
-                <li>Autorização por recurso; Play Integrity validado no servidor</li>
-                <li>Sem segredos no app; revogação, logs de segurança e testes de abuso e repetição de requisições</li>
-              </ul>
-            </article>
+            <details class="ai-flow__profile" data-p="0">
+              <summary class="ai-flow__profile-summary"><h4><span>P0</span> Rascunho local</h4></summary>
+              <div class="ai-flow__fold">
+                <div class="ai-flow__fold-in">
+                <p class="ai-flow__scope">Não sai do computador</p>
+                <ul>
+                  <li>Somente dados fictícios</li>
+                  <li>Segredos em variáveis de ambiente; <code>.env</code> fora do Git</li>
+                  <li>Repositório privado</li>
+                  <li>Executar a validação novamente antes de publicar</li>
+                </ul>
+                </div>
+              </div>
+            </details>
+            <details class="ai-flow__profile" data-p="1">
+              <summary class="ai-flow__profile-summary"><h4><span>P1</span> Protótipo</h4></summary>
+              <div class="ai-flow__fold">
+                <div class="ai-flow__fold-in">
+                <p class="ai-flow__scope">Online, sem login e sem dados reais</p>
+                <p>O objetivo é validar se o sistema será útil, poderá ser monetizado e será aceito pelo cliente.</p>
+                <ul>
+                  <li>2FA no GitHub, hospedagem, Cloudflare e registrador</li>
+                  <li>HTTPS, HSTS e CSP restritiva</li>
+                  <li>Sem segredos no JavaScript; varredura de segredos ativa</li>
+                  <li>Aviso de privacidade e antispam nos formulários</li>
+                </ul>
+                </div>
+              </div>
+            </details>
+            <details class="ai-flow__profile" data-p="2">
+              <summary class="ai-flow__profile-summary"><h4><span>P2</span> Aplicação · MVP</h4></summary>
+              <div class="ai-flow__fold">
+                <div class="ai-flow__fold-in">
+                <p class="ai-flow__scope">Servidor, login ou dados reais</p>
+                <ul>
+                  <li>Banco fora da internet pública, segredos protegidos, cópia de segurança diária e restauração testada</li>
+                  <li>Deploy somente com CI verde; Brakeman, bundler-audit e Dependabot</li>
+                  <li>Sessões no servidor, em cookies assinados e HttpOnly; renovar ao fazer login</li>
+                  <li>Limites por IP e login; convites com hash e uso único</li>
+                  <li>Toda consulta limitada ao tenant, nunca ao ID da URL</li>
+                </ul>
+                </div>
+              </div>
+            </details>
+            <details class="ai-flow__profile" data-p="3">
+              <summary class="ai-flow__profile-summary"><h4><span>P3</span> API, mobile ou equipe</h4></summary>
+              <div class="ai-flow__fold">
+                <div class="ai-flow__fold-in">
+                <p class="ai-flow__scope">Tudo do P2, mais</p>
+                <ul>
+                  <li>Cloudflare com TLS Full (estrito), WAF, limites de requisição e origem fechada</li>
+                  <li>Ambiente de homologação separado, recuperação em um ponto no tempo e tokens com escopo</li>
+                  <li>Tokens de acesso curtos e tokens de atualização com rotação, além de PKCE em apps nativos</li>
+                  <li>Autorização por recurso; Play Integrity validado no servidor</li>
+                  <li>Sem segredos no app; revogação, logs de segurança e testes de abuso e repetição de requisições</li>
+                </ul>
+                </div>
+              </div>
+            </details>
           </div>
           <p class="ai-flow__footer">Antes do lançamento, a validação roda novamente: nenhum controle obrigatório em aberto e testes verdes. Em escala: logs centralizados, plano de incidentes documentado, rotação de chaves, revisão de acessos e teste de intrusão.</p>
         </div>
@@ -534,8 +571,10 @@
           </div>
           <p class="ai-infra__lead">O que eu protejo em volta do código, do MVP à escala: servidor, banco, domínio, TLS, GitHub e borda. Cada estágio herda tudo do anterior.</p>
           <div class="ai-infra__stages">
-            <article class="ai-infra__stage" data-s="1">
-              <h4><button type="button" class="ai-infra__pick" data-s="1"><span>1</span> MVP</button></h4>
+            <details class="ai-infra__stage" data-s="1">
+              <summary class="ai-infra__pick"><h4><span>1</span> MVP</h4></summary>
+              <div class="ai-flow__fold">
+                <div class="ai-flow__fold-in">
               <p class="ai-infra__goal">Monolito validando com clientes. Fechar as portas óbvias com configurações feitas uma vez. Objetivo: não ser o alvo fácil.</p>
               <ul>
                 <li><b>Contas</b> 2FA no GitHub, server, registrador e e-mail principal</li>
@@ -550,9 +589,13 @@
                 <li><b>GitHub</b> Dependabot, Brakeman e bundler-audit no CI</li>
                 <li><b>GitHub</b> Ruleset na <code>main</code>: sem force push, CI obrigatório</li>
               </ul>
-            </article>
-            <article class="ai-infra__stage" data-s="2">
-              <h4><button type="button" class="ai-infra__pick" data-s="2"><span>2</span> Crescimento</button></h4>
+                </div>
+              </div>
+            </details>
+            <details class="ai-infra__stage" data-s="2">
+              <summary class="ai-infra__pick"><h4><span>2</span> Crescimento</h4></summary>
+              <div class="ai-flow__fold">
+                <div class="ai-flow__fold-in">
               <p class="ai-infra__goal">API para um aplicativo Android com usuários pagantes. Colocar uma borda na frente e separar ambientes.</p>
               <ul>
                 <li><b>Borda</b> Proxy do Cloudflare com TLS Full (estrito)</li>
@@ -566,9 +609,13 @@
                 <li><b>GitHub</b> Tokens pessoais com permissões granulares; repositório Android privado e keystore fora do Git</li>
                 <li><b>API</b> Subdomínio próprio, HSTS com includeSubDomains e sem tráfego não criptografado no Android</li>
               </ul>
-            </article>
-            <article class="ai-infra__stage" data-s="3">
-              <h4><button type="button" class="ai-infra__pick" data-s="3"><span>3</span> Escala</button></h4>
+                </div>
+              </div>
+            </details>
+            <details class="ai-infra__stage" data-s="3">
+              <summary class="ai-infra__pick"><h4><span>3</span> Escala</h4></summary>
+              <div class="ai-flow__fold">
+                <div class="ai-flow__fold-in">
               <p class="ai-infra__goal">Muitos usuários, requisições e infraestrutura. Detectar, responder e recuperar rápido.</p>
               <ul>
                 <li><b>Visibilidade</b> Logs centralizados com retenção; alertas de 5xx, login falho e picos de tráfego</li>
@@ -581,7 +628,9 @@
                 <li><b>Arquitetura</b> Painel administrativo e processos em segundo plano na rede privada; painel administrativo atrás do Cloudflare Access</li>
                 <li><b>Verificação</b> Teste de invasão anual ou bug bounty, com OWASP ASVS como meta</li>
               </ul>
-            </article>
+                </div>
+              </div>
+            </details>
           </div>
           <p class="ai-flow__footer">MVP: fechar o que está exposto sem necessidade. Crescimento: borda e ambientes separados. Escala: perceber e se recuperar de um incidente.</p>
           <script type="application/json" class="ai-infra__data">{"ui": {"play": "Reproduzir", "pause": "Pausar", "counter": "controles aplicados", "controls": "controles", "stages": ["Estágio 1 · MVP", "Estágio 2 · Crescimento", "Estágio 3 · Escala"]}, "blocks": ["Verificação do host · CSP", "WAF · limite de requisições"], "nodes": {"client": {"t": "Cliente", "s": ["navegador", "navegador + app", "navegador + app"]}, "edge": {"t": "Cloudflare", "s": ["", "WAF · TLS estrito", "WAF · bots"]}, "app": {"t": "Server · Rails", "s": ["force_ssl · CSP", "force_ssl · CSP", "force_ssl · CSP"]}, "db": {"t": "PostgreSQL", "s": ["privado · cópia", "cópias + PITR", "cópias + PITR"]}, "github": {"t": "GitHub", "s": ["privado · CI", "+ CodeQL", "+ revisão"]}, "staging": {"t": "Homologação", "s": ["", "banco próprio", "banco próprio"]}, "logs": {"t": "Logs e alertas", "s": ["", "", "alertas · retenção"]}, "backup": {"t": "Cópia de segurança", "s": ["", "", "cifrada · externa"]}}}</script>
@@ -1260,5 +1309,6 @@
 <script src="../assets/js/main.js"></script>
 <script src="../assets/js/ai-flow.js"></script>
 <script src="../assets/js/ai-infra.js"></script>
+<script src="../assets/js/ai-mobile-controls.js"></script>
 </body>
 </html>
