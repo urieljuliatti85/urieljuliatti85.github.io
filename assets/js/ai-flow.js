@@ -120,6 +120,20 @@
         svg.appendChild(el('line', { 'class': 'ai-belt__drop', x1: x, x2: x, y1: 90, y2: 124 }));
       });
     }
+    stations.forEach(function (station, i) {
+      if (i !== 1 && i !== 3 && i !== 4) return;
+      station.style.cursor = 'help';
+      station.addEventListener('mouseenter', function () {
+        hoveredStation = i;
+        if (i === 1) openPopup();
+        else if (i === 3) openReviewPopup();
+        else openHandoffPopup();
+      });
+      station.addEventListener('mouseleave', function () {
+        hoveredStation = -1;
+        closePopup(true);
+      });
+    });
     pkg = el('g', { 'class': 'ai-belt__pkg' });
     pkg.appendChild(el('rect', { x: -38, y: -11, width: 76, height: 22, rx: 4 }));
     pkgText = el('text', { x: 0, y: 4 }, T.task);
@@ -130,7 +144,7 @@
 
   /* ---------- trajetória ---------- */
   var d = 0, j = 0, dwell = 0, end = 0, phase = 0, prof = 0, mode = 'cycle';
-  var running = false, visible = true, last = 0, V = 95, userPlay = !reduce;
+  var running = false, visible = true, last = 0, V = 95, userPlay = !reduce, hoveredStation = -1;
 
   function build() {
     var b = chk.checked;
@@ -191,6 +205,60 @@
     }
     popup.style.width = w.toFixed(1) + 'px';
     popup.style.setProperty('--ax', ax.toFixed(1) + 'px');
+    popup.style.transform = 'translate(' + left.toFixed(1) + 'px,' + Math.max(-140, bottom - popup.offsetHeight).toFixed(1) + 'px)';
+    popupIn.classList.remove('is-closing');
+    void popupIn.offsetWidth;
+    popupIn.classList.add('is-opening');
+    popupOpen = true;
+    callout.classList.remove('is-on'); calloutKey = '';
+  }
+  function openReviewPopup() {
+    var list = root.querySelector('.ai-flow__review-steps');
+    if (!list) return;
+    clearTimeout(popupTimer);
+    popupIn.textContent = '';
+    popupIn.className = 'ai-belt__popup-in review';
+    var head = html('div', 'ai-belt__popup-head');
+    head.appendChild(html('span', 'ai-belt__badge', '04'));
+    head.appendChild(html('strong', '', steps[3].querySelector('h4').textContent));
+    popupIn.appendChild(head);
+    popupIn.appendChild(list.cloneNode(true));
+    popup.classList.add('is-on');
+    var sr = svg.getBoundingClientRect(), hr = holder.getBoundingClientRect();
+    var box = stations[3].getBBox(), scale = sr.width / (vertical ? 340 : 680);
+    var ox = sr.left - hr.left, oy = sr.top - hr.top;
+    var anchor = ox + (box.x + box.width / 2) * scale;
+    var w = vertical ? 328 * scale : Math.min(hr.width, Math.max(420 * scale, 360));
+    var left = Math.max(0, Math.min(anchor - w / 2, hr.width - w));
+    var bottom = oy + (vertical ? box.y : 128) * scale;
+    popup.style.width = w.toFixed(1) + 'px';
+    popup.style.setProperty('--ax', (anchor - left).toFixed(1) + 'px');
+    popup.style.transform = 'translate(' + left.toFixed(1) + 'px,' + Math.max(-140, bottom - popup.offsetHeight).toFixed(1) + 'px)';
+    popupIn.classList.remove('is-closing');
+    void popupIn.offsetWidth;
+    popupIn.classList.add('is-opening');
+    popupOpen = true;
+    callout.classList.remove('is-on'); calloutKey = '';
+  }
+  function openHandoffPopup() {
+    clearTimeout(popupTimer);
+    popupIn.textContent = '';
+    popupIn.className = 'ai-belt__popup-in handoff';
+    var head = html('div', 'ai-belt__popup-head');
+    head.appendChild(html('span', 'ai-belt__badge', '05'));
+    head.appendChild(html('strong', '', steps[4].querySelector('h4').textContent));
+    popupIn.appendChild(head);
+    popupIn.appendChild(html('p', '', T.handoff));
+    popup.classList.add('is-on');
+    var sr = svg.getBoundingClientRect(), hr = holder.getBoundingClientRect();
+    var box = stations[4].getBBox(), scale = sr.width / (vertical ? 340 : 680);
+    var ox = sr.left - hr.left, oy = sr.top - hr.top;
+    var anchor = ox + (box.x + box.width / 2) * scale;
+    var w = vertical ? 328 * scale : Math.min(hr.width, Math.max(360 * scale, 340));
+    var left = Math.max(0, Math.min(anchor - w / 2, hr.width - w));
+    var bottom = oy + (vertical ? box.y : 128) * scale;
+    popup.style.width = w.toFixed(1) + 'px';
+    popup.style.setProperty('--ax', (anchor - left).toFixed(1) + 'px');
     popup.style.transform = 'translate(' + left.toFixed(1) + 'px,' + Math.max(-140, bottom - popup.offsetHeight).toFixed(1) + 'px)';
     popupIn.classList.remove('is-closing');
     void popupIn.offsetWidth;
@@ -263,7 +331,8 @@
       dwell = 3.4 + profiles[prof].querySelectorAll('li').length * 0.6;
       return;
     }
-    if (k === 3) { phase = 2; paint(); }
+    if (k === 3) { phase = 2; paint(); cap.textContent = stepText(k); openReviewPopup(); dwell = 5.2; return; }
+    if (k === 4 && chk.checked) { cap.textContent = stepText(k); openHandoffPopup(); dwell = 3.5; return; }
     if (k === 5) { phase = 3; paint(); }
     cap.textContent = (k === 4 && !chk.checked) ? T.nohand : stepText(k);
     dwell = 1.1;
@@ -278,7 +347,7 @@
       if (end <= 0) { if (mode === 'cycle') prof = (prof + 1) % 4; reset(); }
     } else if (dwell > 0) {
       dwell -= dt;
-      if (popupOpen && dwell <= 0.45) closePopup();
+      if (popupOpen && hoveredStation < 0 && dwell <= 0.45) closePopup();
     } else {
       clearOn();
       d += V * dt;

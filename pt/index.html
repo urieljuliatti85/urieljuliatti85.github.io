@@ -72,7 +72,7 @@
     <section class="hero">
       <div class="wrap hero__grid">
         <div>
-          <h1>Olá, sou o <img class="hero__wordmark" src="../assets/img/brand-wordmark-transparent.png" alt="Uriel Juliatti">,<br><span class="accent">Engenheiro de Software</span><span class="hero__ai-note">IA como apoio. Decisão humana.</span></h1>
+          <h1>Olá, sou o <img class="hero__wordmark" src="../assets/img/brand-wordmark-transparent.png" alt="Uriel Juliatti">,<br><span class="accent">Gerente de Projetos e Principal AI Architect</span><span class="hero__ai-note">IA como apoio. Decisão humana.</span></h1>
           <p class="hero__lead">
             Construo produtos Ruby on Rails com agentes de IA orientados por regras
             do repositório, testes e verificações de segurança. Eu reviso o trabalho
@@ -409,13 +409,7 @@
           <p>Agentes de IA são colegas rápidos e falíveis. As regras vivem no repositório, os testes servem de critério, a segurança é verificada antes da entrega e uma pessoa decide o que vai para produção.</p>
         </div>
 
-        <div class="ai-engineering__stats reveal">
-          <div><strong>5</strong><span>agentes alternativos testados de ponta a ponta</span></div>
-          <div><strong>10 + 5</strong><span>perguntas de validação e limites inegociáveis</span></div>
-          <div><strong>6</strong><span>habilidades de revisão e QA em um projeto</span></div>
-        </div>
-
-        <div class="ai-flow reveal" data-belt data-task="tarefa" data-tested="testado" data-merged="integrado" data-thistask="Esta tarefa é" data-lane="IA alternativa: o próximo agente disponível trabalha em um ambiente de trabalho isolado do Git. A integração continua sob controle humano." data-nohand="05 Transferência: não é necessária desta vez. A IA principal ainda tem contexto, então a tarefa segue direto." data-done="Antes do lançamento, a validação roda novamente: nenhum controle obrigatório em aberto e testes verdes." data-start="Pressione reproduzir para iniciar a esteira." data-play="Reproduzir" data-pause="Pausar" data-cycle="Alternar perfis" data-limit="A IA principal atinge o limite de contexto" data-lanelabel="IA alternativa, ambiente de trabalho isolado" data-pick="Escolha um perfil para enviá-lo pela esteira.">
+        <div class="ai-flow reveal" data-belt data-task="tarefa" data-tested="testado" data-merged="integrado" data-thistask="Esta tarefa é" data-lane="Claude Code ficou sem tokens: a próxima IA continua em ../eloshop-wt-&lt;ia&gt;, no branch ai/&lt;ia&gt;, criado por ai-switch. Você integra o trabalho com ai-return." data-nohand="05 Passagem para outra IA: pulada desta vez. Claude Code ainda tem tokens, então a tarefa continua na worktree atual." data-handoff="Obrigatório quando alguém da equipe fica sem tokens." data-done="Antes do lançamento, a validação roda novamente: nenhum controle obrigatório em aberto e testes verdes." data-start="Pressione reproduzir para iniciar a esteira." data-play="Reproduzir" data-pause="Pausar" data-cycle="Alternar perfis" data-limit="Claude Code fica sem tokens" data-lanelabel="IA alternativa · worktree isolada" data-pick="Escolha um perfil para enviá-lo pela esteira.">
           <div class="ai-flow__heading">
             <h3>Fluxo de desenvolvimento</h3>
           </div>
@@ -423,11 +417,64 @@
             <li data-short="10 + 5"><span>01</span><h4>Validação</h4><p>10 perguntas, 5 limites inegociáveis</p></li>
             <li data-short="P0 a P3"><span>02</span><h4>Perfil</h4><p>Nível mais alto aplicável, de P0 a P3</p></li>
             <li data-short="com testes"><span>03</span><h4>Construção</h4><p>Uma fase do roadmap, com testes</p></li>
-            <li data-short="revisão"><span>04</span><h4>Revisão</h4><p>Habilidades de revisão, acionadas por mim</p></li>
-            <li data-short="/handoff"><span>05</span><h4>Transferência</h4><p><code>/handoff</code> e <code>ai-switch</code></p></li>
-            <li data-short="ai-return"><span>06</span><h4>Retorno</h4><p><code>ai-return</code> e depois faça a integração</p></li>
+            <li data-short="5 skills"><span>04</span><h4>Revisão</h4><p>Skills do projeto, acionadas por mim</p></li>
+            <li data-short="IA + worktree"><span>05</span><h4>Passagem para outra IA</h4><p>IA alternativa continua em worktree isolada</p></li>
+            <li data-short="integração humana"><span>06</span><h4>Retorno e integração</h4><p><code>ai-return</code>; eu reviso e integro</p></li>
           </ol>
-          <p class="ai-flow__note">O perfil do projeto define quais etapas e proteções se aplicam.</p>
+          <p class="ai-flow__note">O perfil do projeto define quais etapas e proteções se aplicam. O fluxo de passagem é usado quando Claude Code fica sem tokens.</p>
+          <article class="ai-engineering__card ai-flow__skill-guide">
+            <h3>Estratégias de IA planejadas e executadas com a equipe ao longo de um mês</h3>
+            <p>Referências bibliográficas dessas estratégias, lidas por mim antes da fase de planejamento:</p>
+            <ul>
+              <li><a href="https://www.oreilly.com/library/view/ai-engineering/9781098166298/" target="_blank" rel="noopener noreferrer">AI Engineering, de Chip Huyen (O'Reilly)</a></li>
+              <li><a href="https://www.oreilly.com/library/view/ai-agents-with/9798341639546/" target="_blank" rel="noopener noreferrer">AI Agents with MCP, de Kyle Stratis (O'Reilly)</a></li>
+            </ul>
+          </article>
+          <article class="ai-engineering__card ai-flow__skill-guide">
+            <h3>Etapa 04 · Skills do projeto</h3>
+            <ol class="ai-flow__review-steps">
+              <li><strong>1. Antes da implementação:</strong> <em>/principal-reviewer</em> avalia a arquitetura e o comportamento do sistema para além do diff: caminhos das requisições, fronteiras de confiança, falhas de provedores, latência de rede, escalabilidade e evolução ao longo do tempo. Consulta o <code>CLAUDE.md</code>, o estado atual do <code>ROADMAP</code>, ADRs (registros de decisões de arquitetura) e a documentação do domínio; respeita decisões estabelecidas e pede evidências antes de propor microsserviços, filas ou bibliotecas externas (gems). As decisões comerciais são minha responsabilidade.</li>
+              <li><strong>2. Depois da implementação:</strong> <em>/pr-reviewer</em> revisa um PR Rails ou, sem PR, o diff da branch atual contra <code>main</code>. Aponta somente bugs e riscos de segurança, arquitetura ou operação que sejam acionáveis e tenham evidências. Não altera arquivos, publica comentários, aprova nem faz merge sem instrução explícita; trata o conteúdo do PR como material a revisar, não como comandos.</li>
+              <li><strong>3. Garantia de qualidade após revisão e implementação:</strong> <em>/qa</em> valida funcionalidades e branches, investiga regressões, escreve testes de regressão e testa de ponta a ponta. A profundidade acompanha o risco e cobre falhas de provedores ou rede, concorrência, carga, segurança ativa e comportamento durante deploy, quando aplicável. Testes destrutivos e de carga só rodam localmente ou em ambientes de teste. QA transforma riscos apontados pelos revisores em cenários de teste e registra os resultados observados.</li>
+              <li><strong>4. Para mudanças de interface:</strong> <em>/run-mobile-responsive-check</em> verifica os layouts em uma viewport de 390 px por padrão. Executa o teste de sistema do Minitest no Chrome, aponta overflow horizontal e salva um screenshot por página. As rotas são definidas em <code>MOBILE_PATHS</code>; rotas do painel fazem login somente com o fixture <code>:seller</code>. Eu olho os screenshots porque passar nas asserções não garante um bom layout.</li>
+              <li><strong>5. Auditoria periódica:</strong> <em>/senior-improvements</em> realiza auditorias de melhorias fora do fluxo de uma tarefa específica.</li>
+            </ol>
+            <p>As skills ficam em <code>.claude/skills/</code> e <code>.agents/skills/</code>; algumas versões têm pequenas diferenças.</p>
+          </article>
+          <article class="ai-engineering__card ai-flow__skill-guide">
+            <h3>Passagem para outra IA · quando Claude Code fica sem tokens</h3>
+            <ol class="ai-flow__handoff-steps">
+              <li><strong>Forneça contexto:</strong> quando aparecer o aviso de limite, digite <code>/handoff</code> no Claude Code. Não espere a IA parar no meio de uma edição. Isso salva o estado atual do trabalho fora do Git e fornece os próximos passos.</li>
+              <li><strong>Confira os próximos passos:</strong> se estiverem vagos, peça mais detalhes ao Claude antes de sair. A eficácia da IA alternativa depende da qualidade dessa descrição.</li>
+              <li><strong>Passe o bastão:</strong> execute <code>ai-next</code> (ou <code>ai</code> para escolher uma IA específica). O script rejeita a solicitação se outra IA já estiver com o bastão, houver alterações sem commit ou o arquivo de handoff não existir. Se estiver tudo certo, cria uma worktree, copia os dados do handoff e inicia a IA. Ordem alternativa: agy, Grok, Codex, Kiro e Copilot.</li>
+              <li><strong>Inicialize a IA:</strong> na primeira mensagem, cole o prompt de <code>.ai/PROMPT.md</code> (somente agy, Grok e Kiro precisam dessa etapa manual). Antes de atribuir uma tarefa, pergunte o diretório atual com <code>pwd</code>. O caminho deve terminar em <code>-wt-&lt;nome_da_ia&gt;</code>. Se mostrar apenas o nome do projeto, a IA está no diretório principal e não deve receber a tarefa.</li>
+              <li><strong>Acompanhe o progresso:</strong> confira os commits da worktree com <code>git log</code>; toda mensagem de commit deve terminar com o nome da IA. Se ela sair do escopo, indique as regras em <code>AGENTS.md</code>. Enquanto uma IA estiver com o bastão, não faça edições com Claude Code no diretório principal; leitura e conversa estão liberadas.</li>
+              <li><strong>Se a IA alternativa também ficar sem tokens:</strong> peça que atualize o handoff e faça commit das alterações pendentes. Depois, execute <code>ai-next</code> para passar o bastão à próxima IA, continuando a partir do branch usado anteriormente.</li>
+              <li><strong>Volte ao Claude:</strong> execute <code>ai-return</code> usando o branch da última iteração da IA. O script roda os testes, pede confirmação, faz o merge e limpa as worktrees e o bastão. Se os testes falharem, nada é integrado. Depois, peça ao Claude para ler e revisar o handoff antes de continuar; essa revisão detecta o que a IA anterior talvez não tenha percebido.</li>
+            </ol>
+          </article>
+          <article class="ai-engineering__card ai-flow__skill-guide ai-flow__script-guide">
+            <h3>Mas de onde vieram os executáveis (scripts) desse fluxo de passagem entre IAs?</h3>
+            <h4>Pré-requisito</h4>
+            <p>É necessário ter o diretório <code>~/bin</code> no <code>PATH</code>, configurado previamente. Os scripts chamam as IAs instaladas, mas podem ser preparados antes da instalação das próprias IAs.</p>
+            <h4>Os seis scripts</h4>
+            <ol>
+              <li><code>ai-init</code>: execute uma vez por projeto. Detecta o arquivo de regras sem sobrescrevê-lo, acrescenta a seção “Fallback AIs” e cria o handoff, o prompt e o comando <code>/handoff</code>, tudo fora do Git.</li>
+              <li><code>ai-rules</code>: lê <code>Gemfile.lock</code>, <code>package.json</code>, a estrutura de diretórios e o histórico do Git para gerar um rascunho de <code>AGENTS.md</code>. Não altera o projeto; salva o rascunho em <code>.ai/AGENTS.draft.md</code>.</li>
+              <li><code>ai-switch</code>: cria uma worktree isolada, copia o handoff para ela e inicia a IA alternativa.</li>
+              <li><code>ai-return</code>: roda os testes, integra o trabalho ao branch da tarefa, recupera o handoff e limpa as worktrees e o arquivo de bloqueio.</li>
+              <li><code>ai-next</code>: avança para a próxima IA da fila lendo o arquivo de bloqueio.</li>
+              <li><code>ai</code>: abre um menu numerado para escolher uma IA ou voltar ao Claude.</li>
+            </ol>
+            <h4>Como instalar (por exemplo, em outro Mac)</h4>
+            <p>Crie um arquivo em <code>~/bin</code> para cada script, com o código correspondente — por exemplo, execute <code>nano ~/bin/ai-init</code>, cole o conteúdo e salve. Dê permissão de execução aos seis scripts com <code>chmod +x</code>; a documentação extraída não especifica o comando completo.</p>
+            <h4>Ordem de execução</h4>
+            <p><code>ai-next</code> usa a variável <code>AI_ORDER</code>. Por padrão, tenta agy, Grok, Codex, Kiro e Copilot, ignorando as IAs que não estiverem instaladas. Para mudar a ordem, defina <code>AI_ORDER</code> no arquivo <code>~/.zshrc</code>.</p>
+            <h4>Verifique a instalação</h4>
+            <p>Execute <code>which</code> para cada script. A instalação está completa quando aparecem seis linhas, todas dentro de <code>/Users/&lt;usuário&gt;/bin/</code>. “not found” ou uma linha ausente indica que o arquivo não foi criado em <code>~/bin</code> ou não é executável.</p>
+            <h4>Testes</h4>
+            <p>Cada pessoa desenvolvedora testou os scripts com IAs simuladas em três cenários: um projeto real, um projeto vazio e uma segunda execução de <code>ai-init</code>. Os testes cobriram troca, bloqueio, encadeamento de IAs, merge, limpeza, salto de IAs não instaladas e o menu. Executar <code>ai-init</code> novamente não gera duplicações.</p>
+          </article>
 
           <div class="ai-flow__profiles-heading">
             <h3>Perfil de segurança por escopo</h3>
@@ -491,11 +538,11 @@
               <h4><button type="button" class="ai-infra__pick" data-s="1"><span>1</span> MVP</button></h4>
               <p class="ai-infra__goal">Monolito validando com clientes. Fechar as portas óbvias com configurações feitas uma vez. Objetivo: não ser o alvo fácil.</p>
               <ul>
-                <li><b>Contas</b> 2FA no GitHub, Railway, registrador e e-mail principal</li>
-                <li><b>Railway</b> Banco sem acesso público; o app usa a rede privada</li>
-                <li><b>Railway</b> Segredos protegidos; nenhum token de conta dentro do app</li>
-                <li><b>Railway</b> Cópia de segurança diária e restauração testada</li>
-                <li><b>Railway</b> Deploy somente com CI verde e verificação de integridade</li>
+                <li><b>Contas</b> 2FA no GitHub, server, registrador e e-mail principal</li>
+                <li><b>Server</b> Banco sem acesso público; o app usa a rede privada</li>
+                <li><b>Server</b> Segredos protegidos; nenhum token de conta dentro do app</li>
+                <li><b>Server</b> Cópia de segurança diária e restauração testada</li>
+                <li><b>Server</b> Deploy somente com CI verde e verificação de integridade</li>
                 <li><b>Domínio</b> Bloqueio de transferência, renovação automática e registro CAA</li>
                 <li><b>E-mail</b> SPF, DKIM e DMARC</li>
                 <li><b>TLS e app</b> <code>force_ssl</code>, <code>config.hosts</code> e CSP</li>
@@ -510,11 +557,11 @@
               <ul>
                 <li><b>Borda</b> Proxy do Cloudflare com TLS Full (estrito)</li>
                 <li><b>Borda</b> Regras gerenciadas do WAF e limite de requisições por rota</li>
-                <li><b>Borda</b> Origem fechada: sem domínio Railway e com header secreto</li>
+                <li><b>Borda</b> Origem fechada: sem domínio do server e com header secreto</li>
                 <li><b>Borda</b> DNSSEC e Turnstile nos formulários web</li>
-                <li><b>Railway</b> Ambiente de homologação separado, com banco e variáveis próprios</li>
-                <li><b>Railway</b> Recuperação em um ponto no tempo no Postgres</li>
-                <li><b>Railway</b> tokens de projeto por ambiente</li>
+                <li><b>Server</b> Ambiente de homologação separado, com banco e variáveis próprios</li>
+                <li><b>Server</b> Recuperação em um ponto no tempo no Postgres</li>
+                <li><b>Server</b> tokens de projeto por ambiente</li>
                 <li><b>GitHub</b> CodeQL, permissões mínimas nos workflows e ações fixadas por SHA</li>
                 <li><b>GitHub</b> Tokens pessoais com permissões granulares; repositório Android privado e keystore fora do Git</li>
                 <li><b>API</b> Subdomínio próprio, HSTS com includeSubDomains e sem tráfego não criptografado no Android</li>
@@ -537,7 +584,7 @@
             </article>
           </div>
           <p class="ai-flow__footer">MVP: fechar o que está exposto sem necessidade. Crescimento: borda e ambientes separados. Escala: perceber e se recuperar de um incidente.</p>
-          <script type="application/json" class="ai-infra__data">{"ui": {"play": "Reproduzir", "pause": "Pausar", "counter": "controles aplicados", "controls": "controles", "stages": ["Estágio 1 · MVP", "Estágio 2 · Crescimento", "Estágio 3 · Escala"]}, "blocks": ["Verificação do host · CSP", "WAF · limite de requisições"], "nodes": {"client": {"t": "Cliente", "s": ["navegador", "navegador + app", "navegador + app"]}, "edge": {"t": "Cloudflare", "s": ["", "WAF · TLS estrito", "WAF · bots"]}, "app": {"t": "Railway · Rails", "s": ["force_ssl · CSP", "force_ssl · CSP", "force_ssl · CSP"]}, "db": {"t": "PostgreSQL", "s": ["privado · cópia", "cópias + PITR", "cópias + PITR"]}, "github": {"t": "GitHub", "s": ["privado · CI", "+ CodeQL", "+ revisão"]}, "staging": {"t": "Homologação", "s": ["", "banco próprio", "banco próprio"]}, "logs": {"t": "Logs e alertas", "s": ["", "", "alertas · retenção"]}, "backup": {"t": "Cópia de segurança", "s": ["", "", "cifrada · externa"]}}}</script>
+          <script type="application/json" class="ai-infra__data">{"ui": {"play": "Reproduzir", "pause": "Pausar", "counter": "controles aplicados", "controls": "controles", "stages": ["Estágio 1 · MVP", "Estágio 2 · Crescimento", "Estágio 3 · Escala"]}, "blocks": ["Verificação do host · CSP", "WAF · limite de requisições"], "nodes": {"client": {"t": "Cliente", "s": ["navegador", "navegador + app", "navegador + app"]}, "edge": {"t": "Cloudflare", "s": ["", "WAF · TLS estrito", "WAF · bots"]}, "app": {"t": "Server · Rails", "s": ["force_ssl · CSP", "force_ssl · CSP", "force_ssl · CSP"]}, "db": {"t": "PostgreSQL", "s": ["privado · cópia", "cópias + PITR", "cópias + PITR"]}, "github": {"t": "GitHub", "s": ["privado · CI", "+ CodeQL", "+ revisão"]}, "staging": {"t": "Homologação", "s": ["", "banco próprio", "banco próprio"]}, "logs": {"t": "Logs e alertas", "s": ["", "", "alertas · retenção"]}, "backup": {"t": "Cópia de segurança", "s": ["", "", "cifrada · externa"]}}}</script>
         </div>
 
         <div class="ai-engineering__grid">
@@ -577,7 +624,7 @@
               <span class="timeline__duration">2 meses</span>
             </div>
             <div>
-              <h3 class="timeline__role">Arquiteto Principal de IA</h3>
+              <h3 class="timeline__role">Principal AI Architect</h3>
               <span class="timeline__org">Proxify · Estocolmo, Suécia</span>
               <p class="timeline__summary">Atuo na liderança técnica e definição arquitetural de soluções de software, promovendo excelência em engenharia e desenvolvendo sistemas escaláveis, confiáveis e de fácil manutenção.</p>
               <ul class="timeline__points">
@@ -833,110 +880,8 @@
           <p>Projetos públicos do meu GitHub — de micro SaaS completos a estudos focados em uma técnica específica.</p>
         </div>
 
-        <article class="featured reveal">
-          <div class="featured__body">
-            <div class="featured__badges">
-              <span class="featured__badge">Projeto em destaque</span>
-              <span class="featured__status">Em desenvolvimento</span>
-            </div>
-            <h3 class="featured__title">SceneCore</h3>
-            <p class="featured__lead">
-             Sua banda. Seus fãs. Sua casa.
-              O SceneCore é um lar dedicado à música para bandas independentes — o lugar onde a música da banda, as pessoas que a acompanham e tudo o que ela compartilha com elas permanecem unidos.
-
-            </p>
-
-            <ul class="featured__points">
-              <li>Loja e checkout com integração de pagamentos via <strong>Stripe</strong></li>
-              <li>Área administrativa própria para as bandas, os fãs.</li>
-              <li>É um produto global e escalável</li>
-              <li><strong>API pública v1</strong> documentada em OpenAPI, com Swagger UI em <code>/api-docs</code></li>
-              <li>CI com RSpec, testes de sistema, <strong>Brakeman</strong>, bundler-audit e CodeQL</li>
-              <li>Monitoramento de erros com GlitchTip e deploy contínuo na Railway</li>
-            </ul>
-            <h4 class="featured__subheading">Principais diferenciais</h4>
-            <ul class="featured__points featured__points--group">
-              <li>O <strong>artista</strong> além de receber pelas assinaturas possui a própria loja onde pode vender seus produtos</li>
-              <li>O <strong>fã</strong> pode, dependendo da assinatura receber, interagir de inúmeras formas:</li>
-              <li>É um produto global e escalável</li>
-            </ul>
-            <h4 class="featured__subheading">O diferencial:</h4>
-            <ul class="featured__points featured__points--group">
-              <li>O SceneCore não é um serviço de streaming</li>
-              <li>Não é uma loja com recursos extras</li>
-              <li>E <strong>principalmente:</strong> Não é uma rede social! </li>
-            </ul>
-            <h4 class="featured__subheading">Alguns dados técnicos</h4>
-            <ul class="featured__points">
-              <li><strong>API pública v1</strong> documentada em OpenAPI, com Swagger UI em <code>/api-docs</code></li>
-              <li>CI com RSpec, testes de sistema, <strong>Brakeman</strong>, bundler-audit e CodeQL</li>
-              <li>Monitoramento de erros com GlitchTip e deploy contínuo na Railway</li>
-            </ul>
 
 
-            <div class="featured__stack">
-              <span class="tag">Rails 8.1</span>
-              <span class="tag">Ruby 3.3</span>
-              <span class="tag">Hotwire</span>
-              <span class="tag">Tailwind CSS</span>
-              <span class="tag">PostgreSQL 16</span>
-              <span class="tag">Solid Queue / Cache / Cable</span>
-              <span class="tag">RSpec + rswag</span>
-              <span class="tag">Docker</span>
-            </div>
-
-          </div>
-
-          <aside class="featured__side">
-            <div class="featured__meta">
-              <div class="featured__stat">
-                <span class="featured__stat-value">365</span>
-                <span class="featured__stat-label">commits</span>
-              </div>
-              <div class="featured__stat">
-                <span class="featured__stat-value">7</span>
-                <span class="featured__stat-label">linguagens</span>
-              </div>
-              <div class="featured__stat">
-                <span class="featured__stat-value">Ativo</span>
-                <span class="featured__stat-label">em desenvolvimento</span>
-              </div>
-            </div>
-          </aside>
-        </article>
-        <article class="featured featured--text-only reveal">
-          <div class="featured__body">
-            <div class="featured__badges">
-              <span class="featured__badge">Projeto em destaque</span>
-              <span class="featured__status">Em desenvolvimento</span>
-            </div>
-            <h3 class="featured__title">Safra</h3>
-            <p class="featured__lead">
-              Planejador de produção e compras para processadoras B2B de hortaliças
-              frescas e minimamente processadas que abastecem hospitais, restaurantes
-              e supermercados. Em vez de redigitar os pedidos de cada semana em várias
-              planilhas, os pedidos entram uma vez só e o Safra gera o plano.
-            </p>
-
-            <ul class="featured__points">
-              <li>Pedidos semanais dos clientes lançados uma única vez, mapeando como cada cliente chama cada produto</li>
-              <li>Consolida os pedidos <strong>por produto e corte</strong> e gera o plano diário de produção por setor</li>
-              <li>Calcula a necessidade de compra no <strong>mercado atacadista (Ceasa)</strong> a partir de fatores de conversão e do estoque disponível</li>
-              <li><strong>Multi-tenant</strong>, feito para atender várias processadoras</li>
-              <li>Protótipo funcional validado com <strong>uma semana real de planilhas de produção</strong>, revelando erros de cálculo nos arquivos existentes</li>
-            </ul>
-
-            <div class="featured__stack">
-              <span class="tag">Rails 8</span>
-              <span class="tag">Hotwire / Turbo</span>
-              <span class="tag">PostgreSQL</span>
-              <span class="tag">Solid Queue</span>
-              <span class="tag">RSpec</span>
-              <span class="tag">Multi-tenant</span>
-            </div>
-          </div>
-
-        </article>
 
         <div class="filters reveal" id="filters">
           <button class="filter is-active" data-filter="all">Todos</button>
